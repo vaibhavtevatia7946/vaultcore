@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --bg-app: #e8f2eb;
+  --bg-app: #e0efe6;
   --bg-card: #fbfdfb;
-  --bg-subtle: #f0f6f1;
-  --border-app: #dce8df;
-  --text-main: #17231c;
-  --text-muted: #6f7f74;
-  --brand-primary: #31765d;
-  --brand-hover: #28644e;
+  --bg-subtle: #edf5ef;
+  --border-app: #cfdfd5;
+  --text-main: #11261e;
+  --text-muted: #667b70;
+  --brand-primary: #087f61;
+  --brand-hover: #066c53;
 }
 
 .dark {
@@ -25,13 +25,56 @@
 }
 
 body {
-  background-color: var(--bg-app);
+  background-color: #10251d;
   color: var(--text-main);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
   letter-spacing: -0.015em;
   overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+.mintora-shell {
+  border-radius: 30px;
+  background: #e0efe6;
+  color: #11261e;
+}
+.dark .mintora-shell { background: #14261e; color: #eff7f0; }
+.mintora-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, .95fr) minmax(420px, 1.85fr) minmax(285px, .96fr);
+  gap: 16px;
+  align-items: start;
+}
+.mintora-left-column, .mintora-center-column, .mintora-right-column { display: grid; gap: 16px; min-width: 0; }
+.balance-card { padding: 24px; min-height: 165px; }
+.balance-icon { width: 50px; height: 50px; border-radius: 17px; background: #e3f0eb; color: #087f61; display: grid; place-items: center; }
+.dark .balance-icon { background: #243c31; color: #9ed9be; }
+.vault-card { min-height: 215px; border-radius: 22px; padding: 22px; color: white; overflow: hidden; background: radial-gradient(circle at 83% 28%, transparent 0 29px, rgba(197,239,216,.09) 30px 31px, transparent 32px 52px, rgba(197,239,216,.08) 53px 54px, transparent 55px 77px, rgba(197,239,216,.07) 78px 79px, transparent 80px), linear-gradient(135deg,#10241c,#163a2c); box-shadow: 0 15px 30px rgba(14,45,32,.15); }
+.vault-card-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.48); color: #bce6d1; font-size: 12px; font-weight: 700; letter-spacing: -.05em; }
+.account-bubble, .transaction-bubble, .activity-bubble { display: grid; place-items: center; flex: 0 0 auto; width: 42px; height: 42px; border-radius: 14px; background: #bcebd8; color: #06785b; }
+.account-bubble-1 { background: #c6e2f6; color: #216a9b; }
+.account-bubble-2 { background: #f5e0a4; color: #927019; }
+.transaction-bubble { background: #d8eee5; }
+.activity-bubble { width: 36px; height: 36px; border-radius: 50%; background: #e7f2ec; }
+.quick-actions-card { background: #10261e; border-radius: 22px; color: white; padding: 22px; min-height: 190px; box-shadow: 0 14px 26px rgba(13,40,29,.12); }
+.quick-plus { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: #12382a; background: #a8e4c9; }
+.quick-action { border: 0; color: rgba(237,248,241,.78); background: transparent; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; text-align: center; }
+.quick-icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 15px; color: #10251d; transition: transform .18s ease; }
+.quick-action:hover .quick-icon { transform: translateY(-3px); }
+.quick-icon svg { width: 21px; height: 21px; }
+.quick-icon-mint { background: #a7e3c8; }.quick-icon-blue { background: #afd4ef; }.quick-icon-yellow { background: #f3d67c; }.quick-icon-coral { background: #f2b09c; }
+.ledger-breakdown-content { display: flex; align-items: center; gap: 18px; }
+.ledger-donut { --credit-share: 50%; display: grid; place-items: center; flex: 0 0 auto; width: 126px; height: 126px; border-radius: 50%; background: conic-gradient(#138764 0 var(--credit-share), #3c70da var(--credit-share) 100%); }
+.ledger-donut > div { display: flex; width: 74px; height: 74px; border-radius: 50%; background: var(--bg-card); flex-direction: column; justify-content: center; align-items: center; }
+.ledger-donut strong { font-size: 20px; line-height: 1.1; }.ledger-donut span { font-size: 10px; color: var(--text-muted); }
+.legend-dot { display: block; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 99px; }
+.engine-stat { display: flex; flex-direction: column; gap: 4px; padding: 15px 18px; background: rgba(255,255,255,.72); border: 1px solid var(--border-app); border-radius: 16px; }
+.dark .engine-stat { background: rgba(255,255,255,.035); }
+.engine-stat span { color: var(--text-muted); font-size: 11px; }
+.engine-stat strong { font-size: 14px; font-weight: 650; }
+.engine-stat small { color: var(--text-muted); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.mintora-secondary { display: inline-flex; align-items: center; gap: 8px; border-radius: 14px; border: 1px solid var(--border-app); background: rgba(255,255,255,.82); color: #263e32; padding: 12px 16px; font-size: 13px; font-weight: 600; }
+.dark .mintora-secondary { background: #1b3025; color: #e6f0e9; }
 
 /* Soft, high-trust finance dashboard surfaces inspired by Mintora. */
 .fintech-card {
@@ -269,4 +312,18 @@ select:focus-visible {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@media (max-width: 1180px) {
+  .mintora-dashboard-grid { grid-template-columns: minmax(240px, .9fr) minmax(390px, 1.5fr); }
+  .mintora-right-column { grid-column: 1 / -1; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+}
+@media (max-width: 760px) {
+  .mintora-shell { width: calc(100% - 12px); margin-top: 6px; padding-left: 12px; padding-right: 12px; border-radius: 22px; }
+  .mintora-dashboard-grid { grid-template-columns: minmax(0,1fr); }
+  .mintora-right-column { grid-column: auto; grid-template-columns: minmax(0,1fr); }
+  .balance-card { min-height: 145px; padding: 20px; }
+  .vault-card { min-height: 190px; }
+  .quick-actions-card { padding: 18px; }
+  .quick-icon { width: 52px; height: 52px; }
 }

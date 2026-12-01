@@ -41,11 +41,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-[#dce8df] dark:border-zinc-800 bg-[#f5faf6]/90 dark:bg-[#101914]/90 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap items-center justify-between gap-y-2">
+      <header className="sticky top-0 z-50 border-b border-[#dce8df] dark:border-zinc-800 bg-[#e0efe6]/95 dark:bg-[#101914]/95 backdrop-blur-xl">
+        <div className="max-w-[1880px] mx-auto px-4 sm:px-6 xl:px-8 min-h-[76px] py-2 flex flex-wrap items-center justify-between gap-y-2">
           {/* Brand - Crisp & Authentic */}
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 rounded-xl bg-[#31765d] dark:bg-[#65ad86] flex items-center justify-center text-white dark:text-[#102017] shadow-sm">
+            <div className="w-10 h-10 rounded-[14px] bg-[#10251d] dark:bg-[#65ad86] flex items-center justify-center text-white dark:text-[#102017] shadow-sm">
               <Shield className="w-4 h-4" />
             </div>
             <div className="flex items-center space-x-2">
@@ -59,13 +59,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Segmented Navigation Tabs (Stripe / Linear style) */}
-          <nav className="hidden md:flex items-center p-0.5 bg-[#eaf2ec] dark:bg-zinc-900 rounded-xl border border-[#dce8df] dark:border-zinc-800 text-xs font-medium overflow-x-auto">
+          <nav className="hidden md:flex items-center p-1.5 bg-[#17624d] dark:bg-zinc-900 rounded-full border border-[#17624d] dark:border-zinc-800 text-xs font-medium overflow-x-auto">
             <button
               onClick={() => setActiveTab('dashboard')}
               className={`flex items-center space-x-1.5 px-3 py-1 rounded-md transition-all ${
                 activeTab === 'dashboard'
-                  ? 'bg-white dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                  ? 'bg-[#edf7f1] dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
+                  : 'text-white/90 dark:text-zinc-400 hover:text-white dark:hover:text-zinc-200'
               }`}
             >
               <Activity className="w-3.5 h-3.5" />
@@ -76,8 +76,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setActiveTab('stress-test')}
               className={`flex items-center space-x-1.5 px-3 py-1 rounded-md transition-all ${
                 activeTab === 'stress-test'
-                  ? 'bg-white dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                  ? 'bg-[#edf7f1] dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
+                  : 'text-white/90 dark:text-zinc-400 hover:text-white dark:hover:text-zinc-200'
               }`}
             >
               <Terminal className="w-3.5 h-3.5" />
@@ -88,8 +88,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setActiveTab('blockchain')}
               className={`flex items-center space-x-1.5 px-3 py-1 rounded-md transition-all ${
                 activeTab === 'blockchain'
-                  ? 'bg-white dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                  ? 'bg-[#edf7f1] dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
+                  : 'text-white/90 dark:text-zinc-400 hover:text-white dark:hover:text-zinc-200'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -100,8 +100,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setActiveTab('architecture')}
               className={`flex items-center space-x-1.5 px-3 py-1 rounded-md transition-all ${
                 activeTab === 'architecture'
-                  ? 'bg-white dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
-                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
+                  ? 'bg-[#edf7f1] dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
+                  : 'text-white/90 dark:text-zinc-400 hover:text-white dark:hover:text-zinc-200'
               }`}
             >
               <ArrowRightLeft className="w-3.5 h-3.5" />
