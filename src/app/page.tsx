@@ -94,6 +94,8 @@ export default function Home() {
 
   const totalLiquidity = accounts.reduce((acc, a) => acc + a.balance, 0);
   const totalHeld = accounts.reduce((acc, a) => acc + (a.heldBalance || 0), 0);
+  const ledgerCredits = ledgerEntries.filter((entry) => entry.type === 'CREDIT').reduce((sum, entry) => sum + entry.amount, 0);
+  const ledgerDebits = ledgerEntries.filter((entry) => entry.type === 'DEBIT').reduce((sum, entry) => sum + entry.amount, 0);
   const isHealthy = audit?.isBalanced && audit?.isChainValid !== false;
 
   if (isLoading) {
@@ -118,7 +120,7 @@ export default function Home() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main className="mintora-shell flex-1 max-w-[1880px] w-[calc(100%-24px)] mx-auto my-3 px-4 sm:px-6 xl:px-8 py-7 pb-28 md:pb-10 space-y-6">
+      <main className="mintora-shell flex-1 max-w-[1880px] w-[calc(100%-24px)] mx-auto my-3 px-4 sm:px-6 xl:px-8 py-7 pb-28 md:pb-28 space-y-6">
         <section className="dashboard-enter flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 px-1 pb-1">
           <div>
             <div className="dashboard-kicker flex items-center gap-2 mb-2">
@@ -197,8 +199,8 @@ export default function Home() {
                 <section className="fintech-card p-5">
                   <div className="flex items-center justify-between"><h2 className="text-base font-semibold">Ledger breakdown</h2><span className="text-xs text-slate-500">All time</span></div>
                   <div className="ledger-breakdown-content mt-5">
-                    <div className="ledger-donut" style={{ '--credit-share': `${((audit?.totalCredits ?? 0) / Math.max((audit?.totalCredits ?? 0) + (audit?.totalDebits ?? 0), 1)) * 100}%` } as React.CSSProperties}><div><strong>{audit?.totalLedgerEntries ?? 0}</strong><span>entries</span></div></div>
-                    <div className="space-y-3 text-sm flex-1"><div className="flex items-center gap-2"><i className="legend-dot bg-emerald-700" /><span className="flex-1">Credits</span><strong>₹{(audit?.totalCredits ?? 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })}</strong></div><div className="flex items-center gap-2"><i className="legend-dot bg-blue-600" /><span className="flex-1">Debits</span><strong>₹{(audit?.totalDebits ?? 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })}</strong></div><div className="flex items-center gap-2"><i className={`legend-dot ${isHealthy ? 'bg-emerald-700' : 'bg-rose-500'}`} /><span className="flex-1">Audit</span><strong>{isHealthy ? 'Balanced' : 'Review'}</strong></div></div>
+                    <div className="ledger-donut" style={{ '--credit-share': `${(ledgerCredits / Math.max(ledgerCredits + ledgerDebits, 1)) * 100}%` } as React.CSSProperties}><div><strong>{audit?.totalLedgerEntries ?? 0}</strong><span>entries</span></div></div>
+                    <div className="space-y-3 text-sm flex-1"><div className="flex items-center gap-2"><i className="legend-dot bg-emerald-700" /><span className="flex-1">Credits</span><strong>₹{ledgerCredits.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</strong></div><div className="flex items-center gap-2"><i className="legend-dot bg-blue-600" /><span className="flex-1">Debits</span><strong>₹{ledgerDebits.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</strong></div><div className="flex items-center gap-2"><i className={`legend-dot ${isHealthy ? 'bg-emerald-700' : 'bg-rose-500'}`} /><span className="flex-1">Audit</span><strong>{isHealthy ? 'Balanced' : 'Review'}</strong></div></div>
                   </div>
                   <div className="mt-4 pt-3 border-t border-emerald-900/10 dark:border-white/10 flex justify-between text-xs text-slate-500"><span>{audit?.totalTransactions ?? 0} transfers</span><span>{totalHeld ? `₹${totalHeld.toLocaleString('en-IN')} on hold` : 'No active holds'}</span></div>
                 </section>
@@ -280,6 +282,12 @@ export default function Home() {
           </div>
         )}
       </main>
+
+      <aside className="mintora-bottom-dock" aria-label="At a glance">
+        <a href="#all-accounts" className="dock-item"><span className="dock-icon"><Landmark className="w-5 h-5" /></span><span><strong>{accounts.length} active accounts</strong><small>₹{totalLiquidity.toLocaleString('en-IN', { maximumFractionDigits: 0 })} total balance</small></span><span className="dock-arrow">→</span></a>
+        <a href="#ledger-stream" className="dock-item"><span className="dock-icon"><ReceiptText className="w-5 h-5" /></span><span><strong>{audit?.totalLedgerEntries ?? 0} ledger postings</strong><small>{audit?.totalTransactions ?? 0} settled transfers</small></span><span className="dock-arrow">→</span></a>
+        <button onClick={() => setActiveTab('blockchain')} className="dock-item"><span className="dock-icon"><ShieldCheck className="w-5 h-5" /></span><span><strong>{audit?.isChainValid === false ? 'Chain check needed' : 'Chain verified'}</strong><small>{audit?.isChainValid === false ? 'Open Merkle explorer' : 'SHA-256 Merkle ledger'}</small></span><span className="dock-arrow">→</span></button>
+      </aside>
 
       {/* Minimal Footer */}
       <footer className="mt-auto border-t border-white/10 dark:border-zinc-800 py-5 bg-[#10251d] text-xs text-white/65 dark:text-zinc-500">

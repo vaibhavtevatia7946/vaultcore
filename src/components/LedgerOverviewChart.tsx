@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, ChartNoAxesCombined } from 'lucide-react';
+import { ChartNoAxesCombined } from 'lucide-react';
 import { Transaction } from '@/lib/types';
 
 type Period = 'week' | 'month' | 'year';
@@ -79,18 +79,6 @@ export const LedgerOverviewChart: React.FC<LedgerOverviewChartProps> = ({ transa
             <ChartNoAxesCombined className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             <span className="text-xs font-semibold">Overview</span>
           </div>
-          <div className="mt-3 flex flex-wrap items-end gap-x-5 gap-y-2">
-            <div>
-              <p className="text-[11px] text-slate-500 dark:text-zinc-400">Settled transfer volume</p>
-              <p className="mt-0.5 text-xl font-bold font-mono-num text-slate-900 dark:text-zinc-100">
-                {money(total)}
-              </p>
-            </div>
-            <div className="pb-0.5 text-[11px] text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
-              <ArrowUpRight className="w-3.5 h-3.5" />
-              {settledCount} settled {settledCount === 1 ? 'transfer' : 'transfers'}
-            </div>
-          </div>
         </div>
 
         <div className="flex items-center self-start rounded-xl bg-[#edf5ef] dark:bg-[#24372b] p-1 text-[11px] font-medium">
@@ -112,6 +100,12 @@ export const LedgerOverviewChart: React.FC<LedgerOverviewChartProps> = ({ transa
         </div>
       </div>
 
+      <div className="chart-summary-pair">
+        <div className="chart-summary"><span><i className="chart-legend-dot chart-legend-debit" />Debit volume</span><strong>{money(total)}</strong></div>
+        <div className="chart-summary"><span><i className="chart-legend-dot chart-legend-credit" />Credit volume</span><strong>{money(total)}</strong></div>
+        <div className="chart-summary-count">{settledCount} settled {settledCount === 1 ? 'transfer' : 'transfers'} · debits match credits</div>
+      </div>
+
       <div className="px-3 pb-4 sm:px-5 sm:pb-5">
         <svg
           className="h-44 w-full overflow-visible sm:h-52"
@@ -131,6 +125,7 @@ export const LedgerOverviewChart: React.FC<LedgerOverviewChartProps> = ({ transa
           ))}
           <path d={areaPath} fill="url(#ledger-area)" className="chart-area" />
           <path d={linePath} className="chart-line" />
+          <path d={linePath} className="chart-line-credit" />
           {points.map((point, index) => (
             <circle
               key={point.key}
