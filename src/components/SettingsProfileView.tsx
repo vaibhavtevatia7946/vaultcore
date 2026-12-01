@@ -122,10 +122,12 @@ export const SettingsProfileView: React.FC<SettingsProfileViewProps> = ({
           {/* Profile Banner */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--line)]">
             <div className="flex items-center gap-4">
-              <div className="w-[62px] h-[62px] rounded-full p-[3px] ring-2 ring-[var(--accent)] shrink-0">
-                <div className="w-full h-full rounded-full bg-[var(--accent)] text-white text-[20px] font-bold flex items-center justify-center">
-                  {initials}
-                </div>
+              <div className="w-[64px] h-[64px] rounded-full p-[2.5px] ring-2 ring-[var(--accent)] shrink-0 overflow-hidden">
+                <img
+                  src="/avatar.jpg"
+                  alt={draft.fullName || initials}
+                  className="w-full h-full rounded-full object-cover object-top"
+                />
               </div>
               <div>
                 <h2 className="text-[19px] font-bold text-[var(--ink)] tracking-tight">

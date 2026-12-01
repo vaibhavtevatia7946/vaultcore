@@ -176,11 +176,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onOpenProfile}
             title={`${operatorName} · Open Profile & Settings`}
             aria-label="Open operator profile"
-            className="ml-1 w-[38px] h-[38px] rounded-full p-[2px] ring-[1.5px] ring-[var(--line-2)] hover:ring-[var(--accent)] transition-all shrink-0"
+            className="ml-1 w-[38px] h-[38px] rounded-full p-[2px] ring-[1.5px] ring-[var(--line-2)] hover:ring-[var(--accent)] transition-all shrink-0 overflow-hidden"
           >
-            <div className="w-full h-full rounded-full bg-[#137a5c] text-white text-[12px] font-bold flex items-center justify-center tracking-tight">
-              {operatorInitials}
-            </div>
+            <img
+              src="/avatar.jpg"
+              alt={operatorName || operatorInitials}
+              className="w-full h-full rounded-full object-cover object-top"
+            />
           </button>
         </div>
       </header>
