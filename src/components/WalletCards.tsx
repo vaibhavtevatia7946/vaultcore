@@ -56,7 +56,7 @@ export const WalletCards: React.FC<WalletCardsProps> = ({
               key={acc.id}
               className={`fintech-card p-4 flex flex-col justify-between transition-all duration-150 ${
                 isSelected
-                  ? 'ring-2 ring-blue-600 dark:ring-blue-500 border-transparent shadow-sm'
+                  ? 'ring-2 ring-emerald-600 dark:ring-emerald-500 border-transparent shadow-sm'
                   : ''
               }`}
             >
@@ -118,7 +118,7 @@ export const WalletCards: React.FC<WalletCardsProps> = ({
               <div className="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800/80 grid grid-cols-3 gap-1.5">
                 <button
                   onClick={() => onSelectTransfer(acc.id)}
-                  className="flex items-center justify-center space-x-1 py-1.5 px-2 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-300 text-xs font-medium transition-colors"
+                  className="flex items-center justify-center space-x-1 py-1.5 px-2 rounded-xl bg-[#edf5ef] hover:bg-[#e1eee4] dark:bg-[#24372b] dark:hover:bg-[#2c4234] text-[#39634a] dark:text-[#c1dfca] text-xs font-medium transition-colors"
                 >
                   <Send className="w-3 h-3" />
                   <span>Send</span>
@@ -126,7 +126,7 @@ export const WalletCards: React.FC<WalletCardsProps> = ({
 
                 <button
                   onClick={() => onSelectTransfer('', acc.id)}
-                  className="flex items-center justify-center space-x-1 py-1.5 px-2 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-300 text-xs font-medium transition-colors"
+                  className="flex items-center justify-center space-x-1 py-1.5 px-2 rounded-xl bg-[#edf5ef] hover:bg-[#e1eee4] dark:bg-[#24372b] dark:hover:bg-[#2c4234] text-[#39634a] dark:text-[#c1dfca] text-xs font-medium transition-colors"
                 >
                   <ArrowDownLeft className="w-3 h-3" />
                   <span>Receive</span>
@@ -134,7 +134,7 @@ export const WalletCards: React.FC<WalletCardsProps> = ({
 
                 <button
                   onClick={() => setActiveQrAccount(acc)}
-                  className="flex items-center justify-center space-x-1 py-1.5 px-2 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-300 text-xs font-medium transition-colors"
+                  className="flex items-center justify-center space-x-1 py-1.5 px-2 rounded-xl bg-[#edf5ef] hover:bg-[#e1eee4] dark:bg-[#24372b] dark:hover:bg-[#2c4234] text-[#39634a] dark:text-[#c1dfca] text-xs font-medium transition-colors"
                 >
                   <QrCode className="w-3 h-3" />
                   <span>QR</span>

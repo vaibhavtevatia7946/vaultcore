@@ -41,11 +41,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-[#09090b]/95 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <header className="sticky top-0 z-50 border-b border-[#dce8df] dark:border-zinc-800 bg-[#f5faf6]/90 dark:bg-[#101914]/90 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap items-center justify-between gap-y-2">
           {/* Brand - Crisp & Authentic */}
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 rounded-lg bg-blue-600 dark:bg-blue-600 flex items-center justify-center text-white shadow-sm">
+            <div className="w-8 h-8 rounded-xl bg-[#31765d] dark:bg-[#65ad86] flex items-center justify-center text-white dark:text-[#102017] shadow-sm">
               <Shield className="w-4 h-4" />
             </div>
             <div className="flex items-center space-x-2">
@@ -59,12 +59,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Segmented Navigation Tabs (Stripe / Linear style) */}
-          <nav className="flex items-center p-0.5 bg-slate-100 dark:bg-zinc-900 rounded-lg border border-slate-200/80 dark:border-zinc-800 text-xs font-medium">
+          <nav className="hidden md:flex items-center p-0.5 bg-[#eaf2ec] dark:bg-zinc-900 rounded-xl border border-[#dce8df] dark:border-zinc-800 text-xs font-medium overflow-x-auto">
             <button
               onClick={() => setActiveTab('dashboard')}
               className={`flex items-center space-x-1.5 px-3 py-1 rounded-md transition-all ${
                 activeTab === 'dashboard'
-                  ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-sm'
+                  ? 'bg-white dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
                   : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
               }`}
             >
@@ -76,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setActiveTab('stress-test')}
               className={`flex items-center space-x-1.5 px-3 py-1 rounded-md transition-all ${
                 activeTab === 'stress-test'
-                  ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-sm'
+                  ? 'bg-white dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
                   : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
               }`}
             >
@@ -88,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setActiveTab('blockchain')}
               className={`flex items-center space-x-1.5 px-3 py-1 rounded-md transition-all ${
                 activeTab === 'blockchain'
-                  ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-sm'
+                  ? 'bg-white dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
                   : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
               }`}
             >
@@ -100,7 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setActiveTab('architecture')}
               className={`flex items-center space-x-1.5 px-3 py-1 rounded-md transition-all ${
                 activeTab === 'architecture'
-                  ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-sm'
+                  ? 'bg-white dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
                   : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
               }`}
             >
@@ -165,6 +165,29 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
       </header>
+
+      <nav aria-label="VaultCore sections" className="md:hidden fixed bottom-3 left-3 right-3 z-[60] grid grid-cols-4 gap-1 rounded-[1.4rem] border border-white/10 bg-[#17271e]/95 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-2xl backdrop-blur-xl">
+        {([
+          { id: 'dashboard', label: 'Accounts', Icon: Activity },
+          { id: 'stress-test', label: 'Stress test', Icon: Terminal },
+          { id: 'blockchain', label: 'Merkle', Icon: Layers },
+          { id: 'architecture', label: 'Architecture', Icon: ArrowRightLeft },
+        ] as const).map(({ id, label, Icon }) => (
+          <button
+            key={id}
+            onClick={() => setActiveTab(id)}
+            aria-current={activeTab === id ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center gap-1 rounded-2xl py-2 text-[10px] font-semibold transition-colors ${
+              activeTab === id
+                ? 'bg-[#e8f2eb] text-[#24543d]'
+                : 'text-white/70 hover:text-white'
+            }`}
+          >
+            <Icon className="w-4 h-4" />
+            <span>{label}</span>
+          </button>
+        ))}
+      </nav>
 
       {/* Audit Invariant Mathematical Proof Modal */}
       {showAuditModal && (

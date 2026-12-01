@@ -9,10 +9,10 @@ import { LiveLedgerStream } from '../components/LiveLedgerStream';
 import { ConcurrencyStressTester } from '../components/ConcurrencyStressTester';
 import { ArchitectureViewer } from '../components/ArchitectureViewer';
 import { MerkleChainExplorer } from '../components/MerkleChainExplorer';
-import { ShieldCheck, Database, Zap, Layers, AlertCircle } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, Plus } from 'lucide-react';
 
 export default function Home() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [ledgerEntries, setLedgerEntries] = useState<LedgerEntry[]>([]);
@@ -97,7 +97,7 @@ export default function Home() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#09090b] flex flex-col items-center justify-center space-y-2">
+      <div className="min-h-screen bg-[var(--bg-app)] flex flex-col items-center justify-center space-y-2">
         <div className="w-6 h-6 border-2 border-slate-300 dark:border-zinc-700 border-t-blue-600 rounded-full animate-spin" />
         <span className="text-xs font-mono text-slate-500 dark:text-zinc-400">Loading ledger state...</span>
       </div>
@@ -105,7 +105,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-[var(--bg-app)] text-slate-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200">
       {/* Top Navbar */}
       <Navbar
         audit={audit}
@@ -117,10 +117,42 @@ export default function Home() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        {/* Crisp Metrics Strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <div className="fintech-card p-3.5 space-y-1">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 pb-28 md:pb-7 space-y-6">
+        <section className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 px-1">
+          <div>
+            <div className="dashboard-kicker flex items-center gap-2 mb-2">
+              <CalendarDays className="w-3.5 h-3.5" />
+              <span>VaultCore · Ledger overview</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-zinc-100">
+              Good morning, Vault operator
+            </h1>
+            <p className="mt-1.5 text-sm text-slate-600 dark:text-zinc-400">
+              ₹{totalLiquidity.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} across {accounts.length} accounts
+              <span className="mx-2 text-slate-400">·</span>
+              <span className={isHealthy ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600'}>
+                {isHealthy ? 'Ledger integrity verified' : 'Ledger needs review'}
+              </span>
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setActiveTab('stress-test')}
+              className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 dark:border-zinc-700 bg-white/75 dark:bg-zinc-900/70 px-4 py-3 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:bg-white dark:hover:bg-zinc-800 transition-colors"
+            >
+              <ArrowUpRight className="w-4 h-4" />
+              Run stress test
+            </button>
+            <a href="#payment-transfer" className="mintora-action">
+              <Plus className="w-4 h-4" />
+              New transfer
+            </a>
+          </div>
+        </section>
+
+        {/* Summary cards use live ledger values. */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div className="fintech-card p-4 sm:p-5 space-y-1.5">
             <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
               Total Liquidity
             </span>
@@ -132,7 +164,7 @@ export default function Home() {
             </span>
           </div>
 
-          <div className="fintech-card p-3.5 space-y-1">
+          <div className="fintech-card p-4 sm:p-5 space-y-1.5">
             <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
               Audit Invariance
             </span>
@@ -148,7 +180,7 @@ export default function Home() {
             </span>
           </div>
 
-          <div className="fintech-card p-3.5 space-y-1">
+          <div className="fintech-card p-4 sm:p-5 space-y-1.5">
             <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
               Ledger Postings
             </span>
@@ -160,11 +192,11 @@ export default function Home() {
             </span>
           </div>
 
-          <div className="fintech-card p-3.5 space-y-1">
+          <div className="fintech-card p-4 sm:p-5 space-y-1.5">
             <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
               Transaction Isolation
             </span>
-            <div className="text-xl font-bold font-mono text-blue-600 dark:text-blue-400">
+              <div className="text-xl font-bold font-mono text-emerald-700 dark:text-emerald-400">
               SERIALIZABLE
             </div>
             <span className="text-[10px] text-slate-400 dark:text-zinc-500 font-mono">
@@ -184,7 +216,7 @@ export default function Home() {
             />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-5">
+              <div id="payment-transfer" className="lg:col-span-5 scroll-mt-24">
                 <TransferModal
                   accounts={accounts}
                   activeHolds={activeHolds}
@@ -231,7 +263,7 @@ export default function Home() {
       </main>
 
       {/* Minimal Footer */}
-      <footer className="mt-auto border-t border-slate-200 dark:border-zinc-800 py-4 bg-white dark:bg-[#09090b] text-xs text-slate-500 dark:text-zinc-500">
+      <footer className="mt-auto border-t border-[#dce8df] dark:border-zinc-800 py-4 bg-[#f5faf6] dark:bg-[#101914] text-xs text-slate-500 dark:text-zinc-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center space-x-2">
             <span className="font-semibold text-slate-700 dark:text-zinc-300">VaultCore</span>

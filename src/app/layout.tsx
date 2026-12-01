@@ -20,18 +20,17 @@ export default function RootLayout({
             __html: `
               try {
                 const stored = localStorage.getItem('vaultcore-theme');
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (stored === 'light' || (!stored && !prefersDark)) {
-                  document.documentElement.classList.remove('dark');
-                } else {
+                if (stored === 'dark') {
                   document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
                 }
               } catch (_) {}
             `,
           }}
         />
       </head>
-      <body className="min-h-screen bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 antialiased selection:bg-blue-600 selection:text-white">
+      <body className="min-h-screen bg-[var(--bg-app)] text-slate-900 dark:text-zinc-100 antialiased selection:bg-emerald-600 selection:text-white">
         {children}
       </body>
     </html>
