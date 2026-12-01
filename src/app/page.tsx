@@ -18,7 +18,21 @@ import { ConcurrencyStressTester } from '../components/ConcurrencyStressTester';
 import { ArchitectureViewer } from '../components/ArchitectureViewer';
 import { MerkleChainExplorer } from '../components/MerkleChainExplorer';
 import { UpiQrModal } from '../components/UpiQrModal';
+import {
+  SettingsProfileView,
+  OperatorProfile,
+  SettingsSubTab,
+} from '../components/SettingsProfileView';
 import { Download, Plus } from 'lucide-react';
+
+const DEFAULT_PROFILE: OperatorProfile = {
+  fullName: 'Vaibhav Tevatia',
+  role: 'Core Banking Operator',
+  email: 'vaibhav@vaultcore.in',
+  phone: '+91 98110 44210',
+  city: 'Bengaluru, IN',
+  nodeId: 'VC-BLR-01',
+};
 
 export default function Home() {
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
@@ -34,6 +48,10 @@ export default function Home() {
   const [selectedSourceId, setSelectedSourceId] = useState<string>('');
   const [selectedDestId, setSelectedDestId] = useState<string>('');
 
+  const [profile, setProfile] = useState<OperatorProfile>(DEFAULT_PROFILE);
+  const [settingsSubTab, setSettingsSubTab] = useState<SettingsSubTab>('profile');
+  const [soundboxEnabled, setSoundboxEnabled] = useState<boolean>(true);
+
   // Quick-action modals from Overview
   const [transferModalOpen, setTransferModalOpen] = useState(false);
   const [transferModalMode, setTransferModalMode] = useState<'INSTANT' | 'TWOPHASE'>('INSTANT');
@@ -43,8 +61,30 @@ export default function Home() {
     try {
       const isDark = document.documentElement.classList.contains('dark');
       setTheme(isDark ? 'dark' : 'light');
+      const savedProfile = localStorage.getItem('vaultcore-profile');
+      if (savedProfile) {
+        setProfile({ ...DEFAULT_PROFILE, ...JSON.parse(savedProfile) });
+      }
+      const savedSoundbox = localStorage.getItem('vaultcore-soundbox');
+      if (savedSoundbox !== null) {
+        setSoundboxEnabled(savedSoundbox === 'true');
+      }
     } catch (_) {}
   }, []);
+
+  const handleSaveProfile = (next: OperatorProfile) => {
+    setProfile(next);
+    try {
+      localStorage.setItem('vaultcore-profile', JSON.stringify(next));
+    } catch (_) {}
+  };
+
+  const handleToggleSoundbox = (enabled: boolean) => {
+    setSoundboxEnabled(enabled);
+    try {
+      localStorage.setItem('vaultcore-soundbox', String(enabled));
+    } catch (_) {}
+  };
 
   const handleToggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
@@ -166,6 +206,15 @@ export default function Home() {
     month: 'long',
   });
 
+  const operatorFirstName = profile.fullName.split(' ')[0] || 'Operator';
+  const operatorInitials =
+    profile.fullName
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0]?.toUpperCase())
+      .join('') || 'VC';
+
   if (isLoading) {
     return (
       <div className="mintora-app flex items-center justify-center">
@@ -191,6 +240,12 @@ export default function Home() {
           setActiveTab={setActiveTab}
           theme={theme}
           onToggleTheme={handleToggleTheme}
+          operatorInitials={operatorInitials}
+          operatorName={profile.fullName}
+          onOpenProfile={() => {
+            setSettingsSubTab('profile');
+            setActiveTab('settings');
+          }}
         />
 
         {/* Scrollable Content Region */}
@@ -200,12 +255,13 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-0.5 pt-1">
               <div>
                 <h1 className="text-[26px] sm:text-[31px] font-semibold tracking-[-0.025em] leading-[1.08] text-[var(--ink)]">
-                  {activeTab === 'dashboard' && 'Good morning, Vault operator'}
+                  {activeTab === 'dashboard' && `Good morning, ${operatorFirstName}`}
                   {activeTab === 'accounts' && 'Accounts & Wallets'}
                   {activeTab === 'ledger' && 'Double-Entry Ledger'}
                   {activeTab === 'stress-test' && 'Concurrency Stress Lab'}
                   {activeTab === 'blockchain' && 'SHA-256 Merkle Chain'}
                   {activeTab === 'architecture' && 'Architecture & Spec'}
+                  {activeTab === 'settings' && 'Settings & Profile'}
                 </h1>
                 <p className="text-[13.5px] text-[var(--muted)] mt-1">
                   {formattedToday} ·{' '}
@@ -318,7 +374,24 @@ export default function Home() {
               />
             )}
 
-            {/* Tab 6: Architecture Spec */}
+            {/* Tab 6: Settings & Profile */}
+            {activeTab === 'settings' && (
+              <SettingsProfileView
+                profile={profile}
+                onSaveProfile={handleSaveProfile}
+                theme={theme}
+                onToggleTheme={handleToggleTheme}
+                soundboxEnabled={soundboxEnabled}
+                onToggleSoundbox={handleToggleSoundbox}
+                audit={audit}
+                onExportCsv={exportStatementCsv}
+                onResetLedger={handleReset}
+                isResetting={isResetting}
+                initialSubTab={settingsSubTab}
+              />
+            )}
+
+            {/* Architecture Spec (via ? tool icon) */}
             {activeTab === 'architecture' && <ArchitectureViewer />}
           </div>
         </main>

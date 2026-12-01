@@ -323,7 +323,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       icon: 'user',
     });
 
-    return items.slice(0, 3);
+    return items.slice(0, 2);
   }, [transactions, pendingHoldsCount, totalHeld, isHealthy, audit]);
 
   const getAccountIcon = (type: Account['type']) => {
@@ -775,16 +775,16 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-4 gap-2.5 text-center">
+          <div className="grid grid-cols-4 gap-2 text-center">
             <button
               type="button"
               onClick={() => onOpenTransferModal('INSTANT', featuredAccount?.id)}
               className="flex flex-col items-center gap-1.5 group"
             >
-              <div className="qa-tile w-[58px] h-[58px] bg-[var(--qa-send)] text-[var(--qa-ink)] flex items-center justify-center">
-                <Send className="w-5 h-5" />
+              <div className="qa-tile w-[52px] h-[52px] bg-[var(--qa-send)] text-[var(--qa-ink)] flex items-center justify-center">
+                <Send className="w-[18px] h-[18px]" />
               </div>
-              <span className="text-[11.5px] font-medium text-[var(--dark-muted)] group-hover:text-[var(--dark-ink)] transition-colors">
+              <span className="text-[11px] font-medium text-[var(--dark-muted)] group-hover:text-[var(--dark-ink)] transition-colors">
                 Send Money
               </span>
             </button>
@@ -794,10 +794,10 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
               onClick={() => onOpenTransferModal('TWOPHASE', featuredAccount?.id)}
               className="flex flex-col items-center gap-1.5 group"
             >
-              <div className="qa-tile w-[58px] h-[58px] bg-[var(--qa-funds)] text-[var(--qa-ink)] flex items-center justify-center">
-                <Lock className="w-5 h-5" />
+              <div className="qa-tile w-[52px] h-[52px] bg-[var(--qa-funds)] text-[var(--qa-ink)] flex items-center justify-center">
+                <Lock className="w-[18px] h-[18px]" />
               </div>
-              <span className="text-[11.5px] font-medium text-[var(--dark-muted)] group-hover:text-[var(--dark-ink)] transition-colors">
+              <span className="text-[11px] font-medium text-[var(--dark-muted)] group-hover:text-[var(--dark-ink)] transition-colors">
                 Pre-Auth
               </span>
             </button>
@@ -807,10 +807,10 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
               onClick={() => featuredAccount && onOpenQrModal(featuredAccount)}
               className="flex flex-col items-center gap-1.5 group"
             >
-              <div className="qa-tile w-[58px] h-[58px] bg-[var(--qa-bills)] text-[var(--qa-ink)] flex items-center justify-center">
-                <QrCode className="w-5 h-5" />
+              <div className="qa-tile w-[52px] h-[52px] bg-[var(--qa-bills)] text-[var(--qa-ink)] flex items-center justify-center">
+                <QrCode className="w-[18px] h-[18px]" />
               </div>
-              <span className="text-[11.5px] font-medium text-[var(--dark-muted)] group-hover:text-[var(--dark-ink)] transition-colors">
+              <span className="text-[11px] font-medium text-[var(--dark-muted)] group-hover:text-[var(--dark-ink)] transition-colors">
                 QR Pay
               </span>
             </button>
@@ -820,10 +820,10 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
               onClick={() => onNavigate('stress-test')}
               className="flex flex-col items-center gap-1.5 group"
             >
-              <div className="qa-tile w-[58px] h-[58px] bg-[var(--qa-fx)] text-[var(--qa-ink)] flex items-center justify-center">
-                <Zap className="w-5 h-5" />
+              <div className="qa-tile w-[52px] h-[52px] bg-[var(--qa-fx)] text-[var(--qa-ink)] flex items-center justify-center">
+                <Zap className="w-[18px] h-[18px]" />
               </div>
-              <span className="text-[11.5px] font-medium text-[var(--dark-muted)] group-hover:text-[var(--dark-ink)] transition-colors">
+              <span className="text-[11px] font-medium text-[var(--dark-muted)] group-hover:text-[var(--dark-ink)] transition-colors">
                 Stress Lab
               </span>
             </button>
@@ -831,9 +831,9 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         </div>
 
         {/* 2. Liquidity / Ledger Breakdown Donut Card */}
-        <div className="mintora-card p-4 space-y-2.5">
+        <div className="mintora-card p-4 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-[15px] font-semibold tracking-[-0.005em] text-[var(--ink)]">
+            <h2 className="text-[14.5px] font-semibold tracking-[-0.005em] text-[var(--ink)]">
               Ledger Breakdown
             </h2>
             <div className="flex items-center p-[3px] rounded-[11px] bg-[var(--card-2)] text-[11.5px] font-semibold">
@@ -864,7 +864,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
 
           <div className="flex items-center gap-4">
             {/* Gapped SVG Donut */}
-            <div className="relative w-[132px] h-[132px] shrink-0">
+            <div className="relative w-[120px] h-[120px] shrink-0">
               <svg viewBox="0 0 160 160" className="w-full h-full -rotate-90">
                 <circle
                   cx="80"
@@ -963,7 +963,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
               return (
                 <div
                   key={item.id}
-                  className="py-2.5 flex items-center justify-between gap-2.5"
+                  className="py-1.5 flex items-center justify-between gap-2.5"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-[34px] h-[34px] rounded-full bg-[var(--card-2)] text-[var(--accent-text)] flex items-center justify-center shrink-0">

@@ -9,12 +9,14 @@ import {
   ListOrdered,
   Terminal,
   Layers,
-  ArrowRightLeft,
+  Settings,
+  HelpCircle,
   X,
   CheckCircle2,
   AlertTriangle,
   Sun,
   Moon,
+  ShieldCheck,
 } from 'lucide-react';
 import { InvariantAudit } from '@/lib/types';
 
@@ -24,7 +26,8 @@ export type VaultTab =
   | 'ledger'
   | 'stress-test'
   | 'blockchain'
-  | 'architecture';
+  | 'architecture'
+  | 'settings';
 
 interface NavbarProps {
   audit: InvariantAudit | null;
@@ -34,6 +37,9 @@ interface NavbarProps {
   setActiveTab: (tab: VaultTab) => void;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
+  operatorInitials: string;
+  operatorName: string;
+  onOpenProfile: () => void;
 }
 
 const NAV_ITEMS: { id: VaultTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -42,7 +48,7 @@ const NAV_ITEMS: { id: VaultTab; label: string; icon: React.ComponentType<{ clas
   { id: 'ledger', label: 'Ledger', icon: ListOrdered },
   { id: 'stress-test', label: 'Concurrency', icon: Terminal },
   { id: 'blockchain', label: 'Merkle', icon: Layers },
-  { id: 'architecture', label: 'Spec', icon: ArrowRightLeft },
+  { id: 'settings', label: 'Settings', icon: Settings },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -53,6 +59,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   setActiveTab,
   theme,
   onToggleTheme,
+  operatorInitials,
+  operatorName,
+  onOpenProfile,
 }) => {
   const [showAuditModal, setShowAuditModal] = useState(false);
   const isHealthy = audit?.isBalanced && audit?.isChainValid !== false;
@@ -74,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </span>
         </button>
 
-        {/* Center Mintora Curved Notch Navigation (Desktop) */}
+        {/* Center Mintora Curved Notch Navigation (6 pills, exact Mintora rhythm) */}
         <div className="hidden lg:block notch notch--top absolute top-0 left-1/2 -translate-x-1/2 z-30">
           <nav
             aria-label="Primary navigation"
@@ -87,13 +96,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
-                  className={`h-[38px] px-3 xl:px-3.5 rounded-full flex items-center gap-1.5 text-[13px] font-semibold transition-all whitespace-nowrap ${
+                  className={`h-[40px] px-3.5 xl:px-4 rounded-full flex items-center gap-2 text-[13.5px] font-semibold transition-all whitespace-nowrap ${
                     isActive
                       ? 'bg-[var(--nav-pill)] text-[var(--nav-pill-ink)] shadow-[0_6px_16px_-8px_rgba(0,0,0,0.5)]'
                       : 'text-[var(--nav-ink)] opacity-85 hover:opacity-100 hover:bg-white/[0.08]'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <Icon className="w-4 h-4 shrink-0" />
                   <span>{label}</span>
                 </button>
               );
@@ -101,28 +110,22 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
         </div>
 
-        {/* Right Tools */}
-        <div className="flex items-center gap-1.5 ml-auto shrink-0">
-          {/* Live Audit Status Pill (compact icon+dot below 2xl so it never touches the center notch) */}
+        {/* Right Tools (Mintora flat icon row + Avatar) */}
+        <div className="flex items-center gap-1 ml-auto shrink-0">
+          {/* Audit Proof Trigger with subtle status dot */}
           <button
             type="button"
             onClick={() => setShowAuditModal(true)}
-            title={isHealthy ? 'Audit: 100% Balanced — Inspect mathematical proof' : 'Tamper Alert — Inspect Merkle chain'}
-            aria-label="Inspect audit invariance proof"
-            className={`hidden sm:inline-flex items-center gap-2 h-[38px] px-2.5 2xl:px-3 rounded-[11px] text-[12px] font-semibold transition-colors ${
-              isHealthy
-                ? 'bg-[var(--card)] text-[var(--ink)] shadow-[0_0_0_1px_var(--line)] hover:bg-[var(--card-2)]'
-                : 'bg-[var(--bad-soft)] text-[var(--bad)] shadow-[0_0_0_1px_rgba(181,54,31,0.25)]'
-            }`}
+            title={isHealthy ? 'Audit Balanced — Click for Invariance Proof' : 'Tamper Alert — Inspect Merkle Chain'}
+            aria-label="Double-entry invariance proof"
+            className="relative w-[38px] h-[38px] rounded-[11px] flex items-center justify-center text-[var(--ink-2)] hover:bg-[var(--card-3)] transition-colors"
           >
+            <ShieldCheck className="w-[18px] h-[18px]" />
             <span
-              className={`w-2.5 h-2.5 rounded-full ${
+              className={`absolute top-2 right-2 w-2 h-2 rounded-full ring-2 ring-[var(--bg)] ${
                 isHealthy ? 'bg-[#137a5c] dark:bg-[#22a07b]' : 'bg-[#b5361f] animate-pulse'
               }`}
             />
-            <span className="hidden 2xl:inline">
-              {isHealthy ? 'Audit Balanced' : 'Tamper Alert'}
-            </span>
           </button>
 
           {/* Theme Toggle */}
@@ -140,41 +143,43 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </button>
 
-          {/* GitHub Repository */}
-          <a
-            href="https://github.com/vaibhavtevatia7946/vaultcore"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="GitHub Repository"
-            aria-label="GitHub Repository"
-            className="w-[38px] h-[38px] rounded-[11px] flex items-center justify-center text-[var(--ink-2)] hover:bg-[var(--card-3)] transition-colors"
+          {/* Architecture & API Spec (?) */}
+          <button
+            type="button"
+            onClick={() => setActiveTab('architecture')}
+            title="Architecture & Technical Spec"
+            aria-label="Architecture and API specification"
+            className={`w-[38px] h-[38px] rounded-[11px] flex items-center justify-center transition-colors ${
+              activeTab === 'architecture'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                : 'text-[var(--ink-2)] hover:bg-[var(--card-3)]'
+            }`}
           >
-            <svg className="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-            </svg>
-          </a>
+            <HelpCircle className="w-[18px] h-[18px]" />
+          </button>
 
           {/* Reset Snapshot */}
           <button
             type="button"
             onClick={onReset}
             disabled={isResetting}
-            title="Reset state to initial snapshot"
+            title="Reset ledger to initial snapshot"
             aria-label="Reset ledger snapshot"
             className="w-[38px] h-[38px] rounded-[11px] flex items-center justify-center text-[var(--ink-2)] hover:bg-[var(--card-3)] transition-colors disabled:opacity-50"
           >
             <RefreshCw className={`w-[17px] h-[17px] ${isResetting ? 'animate-spin' : ''}`} />
           </button>
 
-          {/* Operator Avatar */}
+          {/* Operator Profile Avatar */}
           <button
             type="button"
-            onClick={() => setShowAuditModal(true)}
-            title="Vault Operator · System Audit"
-            className="w-[38px] h-[38px] rounded-full p-[2px] ring-[1.5px] ring-[var(--line-2)] hover:ring-[var(--accent)] transition-all shrink-0"
+            onClick={onOpenProfile}
+            title={`${operatorName} · Open Profile & Settings`}
+            aria-label="Open operator profile"
+            className="ml-1 w-[38px] h-[38px] rounded-full p-[2px] ring-[1.5px] ring-[var(--line-2)] hover:ring-[var(--accent)] transition-all shrink-0"
           >
             <div className="w-full h-full rounded-full bg-[#137a5c] text-white text-[12px] font-bold flex items-center justify-center tracking-tight">
-              VC
+              {operatorInitials}
             </div>
           </button>
         </div>
@@ -193,7 +198,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className={`h-[34px] px-3 rounded-full flex items-center gap-1.5 text-xs font-semibold transition-all shrink-0 ${
                   isActive
                     ? 'bg-[var(--nav-pill)] text-[var(--nav-pill-ink)] shadow-sm'
-                    : 'text-[var(--nav-ink)]/80 hover:text-[var(--nav-ink)]'
+                    : 'text-[var(--nav-ink)] opacity-85 hover:opacity-100'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
