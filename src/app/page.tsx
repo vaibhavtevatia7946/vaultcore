@@ -153,7 +153,7 @@ export default function Home() {
                     <span className="text-sm font-medium">Total balance</span>
                     <span className="balance-icon"><CreditCard className="w-5 h-5" /></span>
                   </div>
-                  <div className="mt-2 text-3xl sm:text-[2.6rem] leading-none font-semibold tracking-tight font-mono-num">₹{totalLiquidity.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+                  <div className="balance-amount mt-2 leading-none font-semibold tracking-tight font-mono-num">₹{totalLiquidity.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
                   <div className="mt-4 flex items-center gap-2 text-xs text-emerald-800 dark:text-emerald-300"><ShieldCheck className="w-4 h-4" />{isHealthy ? 'Balanced and verified' : 'Ledger review needed'}<span className="text-slate-500 dark:text-zinc-400">· {accounts.length} accounts</span></div>
                 </section>
 
