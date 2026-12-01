@@ -108,7 +108,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-[#10251d] text-slate-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-[#0e1f1a] text-slate-900 dark:text-zinc-100 flex flex-col transition-colors duration-200">
       {/* Top Navbar */}
       <Navbar
         audit={audit}
@@ -120,14 +120,14 @@ export default function Home() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main className="mintora-shell flex-1 max-w-[1880px] w-[calc(100%-24px)] mx-auto mt-0 mb-3 px-4 sm:px-6 xl:px-8 py-7 pb-28 md:pb-28 space-y-6">
-        <section className="dashboard-enter flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 px-1 pb-1">
+      <main className="mintora-shell flex-1 max-w-[1640px] w-[calc(100%-24px)] mx-auto mt-0 mb-3 px-[22px] py-[10px] pb-28 md:pb-28 space-y-4">
+        <section className="dashboard-enter mt-[6px] flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 px-1 pb-1">
           <div>
             <div className="dashboard-kicker flex items-center gap-2 mb-2">
               <CalendarDays className="w-3.5 h-3.5" />
               <span>VaultCore · Personal ledger</span>
             </div>
-            <h1 className="text-3xl sm:text-[2.65rem] font-semibold tracking-[-0.045em] text-slate-900 dark:text-zinc-100">
+            <h1 className="text-[clamp(28px,2.6vw,38px)] leading-[1.04] font-semibold tracking-[-0.025em] text-slate-900 dark:text-zinc-100">
               Good morning, Vault operator
             </h1>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-zinc-400">

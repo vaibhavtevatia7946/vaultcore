@@ -1,16 +1,18 @@
+@import "@fontsource-variable/urbanist/wght.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg-app: #e0efe6;
-  --bg-card: #fbfdfb;
-  --bg-subtle: #edf5ef;
+  --bg-app: #dff0e6;
+  --bg-card: #fbfdfc;
+  --bg-subtle: #eef6f1;
   --border-app: #cfdfd5;
-  --text-main: #11261e;
-  --text-muted: #667b70;
-  --brand-primary: #087f61;
-  --brand-hover: #066c53;
+  --text-main: #10231c;
+  --text-muted: #52675d;
+  --brand-primary: #137a5c;
+  --brand-hover: #0e6a4f;
 }
 
 .dark {
@@ -25,23 +27,23 @@
 }
 
 body {
-  background-color: #10251d;
+  background-color: #0e1f1a;
   color: var(--text-main);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+  font-family: "Urbanist Variable", Urbanist, system-ui, -apple-system, "Segoe UI", sans-serif;
   letter-spacing: -0.015em;
   overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .mintora-shell {
-  border-radius: 0 0 30px 30px;
-  background: #e0efe6;
-  color: #11261e;
+  border-radius: 0 0 34px 34px;
+  background: #dff0e6;
+  color: #10231c;
 }
 .dark .mintora-shell { background: #14261e; color: #eff7f0; }
 .mintora-dashboard-grid {
   display: grid;
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1.85fr) minmax(0, .96fr);
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.55fr) minmax(0, .98fr);
   gap: 16px;
   align-items: start;
 }
@@ -50,11 +52,11 @@ body {
 .mintora-center-column > *, .mintora-right-column > * { min-width: 0; }
 .balance-amount { font-size: clamp(1.5rem, 2.2vw, 2rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mintora-right-column .ledger-breakdown-content { gap: 10px; }
-.mintora-right-column .ledger-donut { width: 100px; height: 100px; }
-.mintora-right-column .ledger-donut > div { width: 62px; height: 62px; }
-.mintora-right-column .ledger-breakdown-content > div:last-child { font-size: 12px; }
-.balance-card { padding: 24px; min-height: 165px; }
-.balance-icon { width: 50px; height: 50px; border-radius: 17px; background: #e3f0eb; color: #087f61; display: grid; place-items: center; }
+.mintora-right-column .ledger-donut { width: 148px; height: 148px; }
+.mintora-right-column .ledger-donut > div { width: 100px; height: 100px; }
+.mintora-right-column .ledger-breakdown-content > div:last-child { font-size: 14px; }
+.balance-card { padding: 20px; min-height: 146px; }
+.balance-icon { width: 46px; height: 46px; border-radius: 16px; background: #e3f0eb; color: #087f61; display: grid; place-items: center; }
 .dark .balance-icon { background: #243c31; color: #9ed9be; }
 .vault-card { min-height: 215px; border-radius: 22px; padding: 22px; color: white; overflow: hidden; background: radial-gradient(circle at 83% 28%, transparent 0 29px, rgba(197,239,216,.09) 30px 31px, transparent 32px 52px, rgba(197,239,216,.08) 53px 54px, transparent 55px 77px, rgba(197,239,216,.07) 78px 79px, transparent 80px), linear-gradient(135deg,#10241c,#163a2c); box-shadow: 0 15px 30px rgba(14,45,32,.15); }
 .vault-card-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.48); color: #bce6d1; font-size: 12px; font-weight: 700; letter-spacing: -.05em; }
@@ -63,25 +65,25 @@ body {
 .account-bubble-2 { background: #f5e0a4; color: #927019; }
 .transaction-bubble { background: #d8eee5; }
 .activity-bubble { width: 36px; height: 36px; border-radius: 50%; background: #e7f2ec; }
-.quick-actions-card { background: #10261e; border-radius: 22px; color: white; padding: 22px; min-height: 190px; box-shadow: 0 14px 26px rgba(13,40,29,.12); }
+.quick-actions-card { background: #12241e; border-radius: 22px; color: white; padding: 20px; min-height: 176px; box-shadow: 0 14px 26px rgba(13,40,29,.12); }
 .quick-plus { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: #12382a; background: #a8e4c9; }
 .quick-action { border: 0; color: rgba(237,248,241,.78); background: transparent; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; text-align: center; }
-.quick-icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 15px; color: #10251d; transition: transform .18s ease; }
+.quick-icon { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 16px; color: #10251d; transition: transform .18s ease; }
 .quick-action:hover .quick-icon { transform: translateY(-3px); }
-.quick-icon svg { width: 21px; height: 21px; }
+.quick-icon svg { width: 24px; height: 24px; }
 .quick-icon-mint { background: #a7e3c8; }.quick-icon-blue { background: #afd4ef; }.quick-icon-yellow { background: #f3d67c; }.quick-icon-coral { background: #f2b09c; }
 .ledger-breakdown-content { display: flex; align-items: center; gap: 18px; }
 .ledger-donut { --credit-share: 50%; display: grid; place-items: center; flex: 0 0 auto; width: 126px; height: 126px; border-radius: 50%; background: conic-gradient(#138764 0 var(--credit-share), #3c70da var(--credit-share) 100%); }
 .ledger-donut > div { display: flex; width: 74px; height: 74px; border-radius: 50%; background: var(--bg-card); flex-direction: column; justify-content: center; align-items: center; }
-.ledger-donut strong { font-size: 20px; line-height: 1.1; }.ledger-donut span { font-size: 10px; color: var(--text-muted); }
+.ledger-donut strong { font-size: 20px; line-height: 1.1; }.ledger-donut span { font-size: 12px; color: var(--text-muted); }
 .legend-dot { display: block; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 99px; }
-.mintora-bottom-dock { position: fixed; z-index: 55; bottom: 12px; left: 50%; transform: translateX(-50%); width: min(1880px, calc(100% - 48px)); display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; padding: 8px; border-radius: 28px; background: #10251d; box-shadow: 0 18px 50px rgba(8,35,23,.25); }
-.dock-item { min-width: 0; display: flex; align-items: center; gap: 13px; padding: 10px 16px; border: 0; border-radius: 22px; background: #087457; color: white; text-align: left; transition: background .2s ease, transform .2s ease; }
+.mintora-bottom-dock { position: fixed; z-index: 55; bottom: 12px; left: 50%; transform: translateX(-50%); width: min(1640px, calc(100% - 48px)); display: grid; grid-template-columns: minmax(0,360px) minmax(0,420px) minmax(0,360px); justify-content: space-between; gap: 0; padding: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.dock-item { min-width: 0; display: flex; align-items: center; gap: 13px; padding: 4px 14px; border: 8px solid #0e1f1a; border-radius: 28px; background: #137a5c; color: white; text-align: left; transition: background .2s ease, transform .2s ease; }
 .dock-item:hover { background: #0b8868; transform: translateY(-2px); }
-.dock-icon { display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.48); border-radius: 50%; color: #d8f2e4; }
+.dock-icon { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.48); border-radius: 50%; color: #d8f2e4; }
 .dock-item > span:nth-child(2) { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
-.dock-item strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 650; }
-.dock-item small { overflow: hidden; color: rgba(239,250,243,.74); text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+.dock-item strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 650; }
+.dock-item small { overflow: hidden; color: rgba(239,250,243,.74); text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
 .dock-arrow { display: grid; place-items: center; flex: 0 0 auto; margin-left: auto; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.44); border-radius: 50%; font-size: 20px; }
 .chart-summary-pair { display: flex; align-items: stretch; flex-wrap: wrap; gap: 10px; padding: 0 20px 8px; }
 .chart-summary { min-width: 150px; display: flex; flex-direction: column; gap: 5px; padding: 9px 12px; border-radius: 13px; background: #edf5ef; }
@@ -103,7 +105,7 @@ body {
 .fintech-card {
   border: 1px solid var(--border-app);
   background-color: var(--bg-card);
-  border-radius: 1.15rem;
+  border-radius: 20px;
   box-shadow: 0 8px 26px rgba(33, 68, 46, 0.055);
   transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }

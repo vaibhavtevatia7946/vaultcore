@@ -41,15 +41,15 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="mintora-header sticky top-0 z-50 mx-auto mt-3 w-[calc(100%-24px)] max-w-[1880px] rounded-t-[30px] bg-[#e0efe6]/95 dark:bg-[#101914]/95 backdrop-blur-xl">
-        <div className="max-w-[1880px] mx-auto px-4 sm:px-6 xl:px-8 min-h-[76px] py-2 flex flex-wrap items-center justify-between gap-y-2">
+      <header className="mintora-header sticky top-0 z-50 mx-auto mt-3 w-[calc(100%-24px)] max-w-[1640px] rounded-t-[34px] bg-[#dff0e6]/95 dark:bg-[#101914]/95 backdrop-blur-xl">
+        <div className="max-w-[1640px] mx-auto pl-[26px] pr-[18px] min-h-[74px] flex flex-wrap items-center justify-between gap-y-2">
           {/* Brand - Crisp & Authentic */}
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-[14px] bg-[#10251d] dark:bg-[#65ad86] flex items-center justify-center text-white dark:text-[#102017] shadow-sm">
-              <Shield className="w-4 h-4" />
+            <div className="w-[34px] h-[34px] rounded-[10px] bg-[#10251d] dark:bg-[#65ad86] flex items-center justify-center text-white dark:text-[#102017] shadow-sm">
+              <Shield className="w-[21px] h-[21px]" />
             </div>
             <div className="flex items-center space-x-2">
-              <span className="text-sm font-semibold tracking-tight text-slate-900 dark:text-zinc-100">
+              <span className="text-[21px] font-bold tracking-tight text-slate-900 dark:text-zinc-100">
                 VaultCore
               </span>
               <span className="text-[11px] font-mono text-slate-400 dark:text-zinc-500 hidden md:inline">
@@ -59,52 +59,52 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Segmented Navigation Tabs (Stripe / Linear style) */}
-          <nav className="hidden md:flex items-center p-1.5 bg-[#17624d] dark:bg-zinc-900 rounded-full border border-[#17624d] dark:border-zinc-800 text-xs font-medium overflow-x-auto">
+          <nav className="hidden md:flex items-center p-[5px] bg-[#17624d] dark:bg-zinc-900 rounded-full border border-[#17624d] dark:border-zinc-800 text-sm font-medium overflow-x-auto">
             <button
               onClick={() => setActiveTab('dashboard')}
-              className={`flex items-center space-x-1.5 px-3 py-1 rounded-md transition-all ${
+              className={`flex h-10 items-center space-x-2 px-4 rounded-full transition-all ${
                 activeTab === 'dashboard'
                   ? 'bg-[#edf7f1] dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
                   : 'text-white/90 dark:text-zinc-400 hover:text-white dark:hover:text-zinc-200'
               }`}
             >
-              <Activity className="w-3.5 h-3.5" />
+              <Activity className="w-[18px] h-[18px]" />
               <span>Accounts</span>
             </button>
 
             <button
               onClick={() => setActiveTab('stress-test')}
-              className={`flex items-center space-x-1.5 px-3 py-1 rounded-md transition-all ${
+              className={`flex h-10 items-center space-x-2 px-4 rounded-full transition-all ${
                 activeTab === 'stress-test'
                   ? 'bg-[#edf7f1] dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
                   : 'text-white/90 dark:text-zinc-400 hover:text-white dark:hover:text-zinc-200'
               }`}
             >
-              <Terminal className="w-3.5 h-3.5" />
+              <Terminal className="w-[18px] h-[18px]" />
               <span>Concurrency Lab</span>
             </button>
 
             <button
               onClick={() => setActiveTab('blockchain')}
-              className={`flex items-center space-x-1.5 px-3 py-1 rounded-md transition-all ${
+              className={`flex h-10 items-center space-x-2 px-4 rounded-full transition-all ${
                 activeTab === 'blockchain'
                   ? 'bg-[#edf7f1] dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
                   : 'text-white/90 dark:text-zinc-400 hover:text-white dark:hover:text-zinc-200'
               }`}
             >
-              <Layers className="w-3.5 h-3.5" />
+              <Layers className="w-[18px] h-[18px]" />
               <span>Merkle Chain</span>
             </button>
 
             <button
               onClick={() => setActiveTab('architecture')}
-              className={`flex items-center space-x-1.5 px-3 py-1 rounded-md transition-all ${
+              className={`flex h-10 items-center space-x-2 px-4 rounded-full transition-all ${
                 activeTab === 'architecture'
                   ? 'bg-[#edf7f1] dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
                   : 'text-white/90 dark:text-zinc-400 hover:text-white dark:hover:text-zinc-200'
               }`}
             >
-              <ArrowRightLeft className="w-3.5 h-3.5" />
+              <ArrowRightLeft className="w-[18px] h-[18px]" />
               <span className="hidden sm:inline">Spec</span>
             </button>
           </nav>
