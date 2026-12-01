@@ -333,15 +333,15 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)_minmax(0,1fr)] gap-4 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)_minmax(0,1fr)] gap-3.5 items-start">
       {/* LEFT COLUMN */}
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         {/* 1. Total Balance / Liquidity Card */}
-        <div className="mintora-card p-[18px]">
+        <div className="mintora-card p-4">
           <div className="flex items-start justify-between gap-3">
-            <div className="space-y-1.5 min-w-0">
+            <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-2">
-                <span className="text-[14px] font-semibold text-[var(--ink-2)]">
+                <span className="text-[13.5px] font-semibold text-[var(--ink-2)]">
                   Total Liquidity
                 </span>
                 <button
@@ -353,10 +353,10 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   {hideBalances ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              <div className="text-[28px] xl:text-[31px] font-bold tracking-[-0.025em] leading-[1.1] text-[var(--ink)] font-mono-num">
+              <div className="text-[26px] xl:text-[29px] font-bold tracking-[-0.025em] leading-[1.1] text-[var(--ink)] font-mono-num">
                 {formatINR(totalLiquidity, hideBalances)}
               </div>
-              <div className="flex items-center gap-1.5 text-[12.5px] font-medium">
+              <div className="flex items-center gap-1.5 text-[12px] font-medium">
                 <span className={isHealthy ? 'text-[var(--good)] font-semibold' : 'text-[var(--bad)] font-semibold'}>
                   {isHealthy ? '↑ 100% Balanced' : '⚠ Drift Alert'}
                 </span>
@@ -366,7 +366,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
               </div>
             </div>
 
-            <div className="w-[46px] h-[46px] rounded-[14px] bg-[var(--accent-soft)] text-[var(--accent-text)] flex items-center justify-center shrink-0">
+            <div className="w-[42px] h-[42px] rounded-[13px] bg-[var(--accent-soft)] text-[var(--accent-text)] flex items-center justify-center shrink-0">
               <Wallet className="w-5 h-5" />
             </div>
           </div>
@@ -374,21 +374,21 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
 
         {/* 2. Dark Featured Vault Card (My Card equivalent) */}
         {featuredAccount && (
-          <div className="mycard-rings rounded-[20px] p-5 text-[#eaf5ef] aspect-[1.72] flex flex-col justify-between">
+          <div className="mycard-rings rounded-[20px] px-5 py-4 text-[#eaf5ef] aspect-[1.82] flex flex-col justify-between">
             <div className="flex items-center justify-between relative z-10">
-              <div>
-                <div className="text-[13.5px] font-semibold text-white/90">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-[13px] font-semibold text-white/95 truncate">
                   {featuredAccount.name}
-                </div>
-                <div className="text-[11.5px] text-[#a9c2b7] font-mono-num">
-                  {featuredAccount.vpa}
-                </div>
+                </span>
+                <span className="text-[11px] text-[#a9c2b7] font-mono-num truncate">
+                  · {featuredAccount.vpa}
+                </span>
               </div>
-              <Wifi className="w-5 h-5 text-white/75 rotate-90" />
+              <Wifi className="w-4 h-4 text-white/75 rotate-90 shrink-0" />
             </div>
 
-            <div className="relative z-10 flex items-center justify-between gap-2 my-1">
-              <div className="text-[18px] xl:text-[20px] font-semibold tracking-[0.12em] text-white font-mono-num">
+            <div className="relative z-10 flex items-center justify-between gap-2">
+              <div className="text-[17px] xl:text-[19px] font-semibold tracking-[0.12em] text-white font-mono-num">
                 •••• •••• {featuredAccount.accountNumber.slice(-4)}
               </div>
               {/* Mastercard-style overlapping circles */}
@@ -399,22 +399,20 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
             </div>
 
             <div className="relative z-10 flex items-end justify-between gap-2">
-              <div>
-                <div className="text-[11px] uppercase tracking-wider text-[#a9c2b7]">
-                  Available
-                </div>
-                <div className="text-[16px] font-bold text-white font-mono-num leading-tight">
+              <div className="flex items-baseline gap-2">
+                <span className="text-[11px] text-[#a9c2b7]">Avail</span>
+                <span className="text-[15px] font-bold text-white font-mono-num">
                   {formatINR(featuredAccount.balance, hideBalances)}
-                </div>
+                </span>
               </div>
               <button
                 type="button"
                 onClick={() => onOpenQrModal(featuredAccount)}
-                className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-white/90 hover:text-white transition-colors group"
+                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-white/90 hover:text-white transition-colors group"
               >
                 <span>View QR</span>
-                <span className="w-7 h-7 rounded-full border border-white/25 flex items-center justify-center group-hover:bg-white/10 transition-colors">
-                  <ArrowRight className="w-3.5 h-3.5" />
+                <span className="w-6 h-6 rounded-full border border-white/25 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                  <ArrowRight className="w-3 h-3" />
                 </span>
               </button>
             </div>
@@ -422,15 +420,15 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         )}
 
         {/* 3. Accounts Compact List Card */}
-        <div className="mintora-card p-[18px] space-y-3">
+        <div className="mintora-card p-4 space-y-2">
           <div className="flex items-center justify-between">
-            <h2 className="text-[15px] font-semibold tracking-[-0.005em] text-[var(--ink)]">
+            <h2 className="text-[14.5px] font-semibold tracking-[-0.005em] text-[var(--ink)]">
               Accounts
             </h2>
             <button
               type="button"
               onClick={() => onOpenTransferModal('INSTANT', featuredAccount?.id)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[9px] bg-[var(--card-2)] hover:bg-[var(--accent-soft)] text-[var(--ink)] hover:text-[var(--accent-text)] text-[12px] font-semibold transition-colors"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[9px] bg-[var(--card-2)] hover:bg-[var(--accent-soft)] text-[var(--ink)] hover:text-[var(--accent-text)] text-[11.5px] font-semibold transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Transfer</span>
@@ -448,26 +446,26 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                   key={acc.id}
                   type="button"
                   onClick={() => onSelectAccount(acc.id)}
-                  className={`w-full py-2.5 flex items-center justify-between gap-2.5 text-left transition-colors rounded-lg px-1 -mx-1 ${
+                  className={`w-full py-2 flex items-center justify-between gap-2.5 text-left transition-colors rounded-lg px-1 -mx-1 ${
                     isSelected ? 'bg-[var(--card-2)]/70' : 'hover:bg-[var(--card-2)]/40'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div
-                      className={`w-[40px] h-[40px] rounded-[12px] flex items-center justify-center shrink-0 ${palette.bg} ${palette.text}`}
+                      className={`w-[36px] h-[36px] rounded-[11px] flex items-center justify-center shrink-0 ${palette.bg} ${palette.text}`}
                     >
-                      <Icon className="w-[18px] h-[18px]" />
+                      <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[13.5px] font-semibold text-[var(--ink)] truncate">
+                      <div className="text-[13px] font-semibold text-[var(--ink)] truncate">
                         {acc.name}
                       </div>
-                      <div className="text-[11.5px] text-[var(--muted)] font-mono-num truncate">
+                      <div className="text-[11px] text-[var(--muted)] font-mono-num truncate">
                         •••• {acc.accountNumber.slice(-4)} · {acc.vpa}
                       </div>
                     </div>
                   </div>
-                  <div className="text-[13.5px] font-bold text-[var(--ink)] font-mono-num shrink-0">
+                  <div className="text-[13px] font-bold text-[var(--ink)] font-mono-num shrink-0">
                     {formatINR(acc.balance, hideBalances)}
                   </div>
                 </button>
@@ -478,7 +476,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('accounts')}
-            className="pt-1 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--accent-text)] hover:underline"
+            className="pt-0.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent-text)] hover:underline"
           >
             <span>View all {accounts.length} accounts</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -487,9 +485,9 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       </div>
 
       {/* MIDDLE COLUMN (1.55fr) */}
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         {/* 1. Overview Dual-Line Area Chart Card */}
-        <div className="mintora-card p-[18px] space-y-3.5">
+        <div className="mintora-card p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-[15px] font-semibold tracking-[-0.005em] text-[var(--ink)]">
               Overview
@@ -550,7 +548,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           <div className="relative select-none pt-1">
             <svg
               viewBox={`0 0 ${chartGeom.W} ${chartGeom.H}`}
-              className="w-full h-[215px] overflow-visible"
+              className="w-full h-[192px] overflow-visible"
               onMouseLeave={() => setHoveredIdx(null)}
             >
               <defs>
@@ -701,7 +699,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         </div>
 
         {/* 2. Recent Transactions Card */}
-        <div className="mintora-card p-[18px] space-y-2.5">
+        <div className="mintora-card p-4 space-y-2">
           <div className="flex items-center justify-between">
             <h2 className="text-[15px] font-semibold tracking-[-0.005em] text-[var(--ink)]">
               Recent Transactions
@@ -760,9 +758,9 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       </div>
 
       {/* RIGHT COLUMN */}
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         {/* 1. Dark Quick Actions Card */}
-        <div className="rounded-[20px] bg-[var(--dark-card)] text-[var(--dark-ink)] p-[18px] shadow-[0_18px_34px_-22px_rgba(6,20,15,0.8)] space-y-3.5">
+        <div className="rounded-[20px] bg-[var(--dark-card)] text-[var(--dark-ink)] p-4 shadow-[0_18px_34px_-22px_rgba(6,20,15,0.8)] space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-[15px] font-semibold tracking-[-0.005em]">
               Quick Actions
@@ -833,7 +831,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         </div>
 
         {/* 2. Liquidity / Ledger Breakdown Donut Card */}
-        <div className="mintora-card p-[18px] space-y-3">
+        <div className="mintora-card p-4 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-[15px] font-semibold tracking-[-0.005em] text-[var(--ink)]">
               Ledger Breakdown
@@ -866,7 +864,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
 
           <div className="flex items-center gap-4">
             {/* Gapped SVG Donut */}
-            <div className="relative w-[144px] h-[144px] shrink-0">
+            <div className="relative w-[132px] h-[132px] shrink-0">
               <svg viewBox="0 0 160 160" className="w-full h-full -rotate-90">
                 <circle
                   cx="80"
@@ -937,7 +935,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         </div>
 
         {/* 3. Recent Activity Card */}
-        <div className="mintora-card p-[18px] space-y-2.5">
+        <div className="mintora-card p-4 space-y-2">
           <div className="flex items-center justify-between">
             <h2 className="text-[15px] font-semibold tracking-[-0.005em] text-[var(--ink)]">
               Recent Activity
