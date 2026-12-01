@@ -83,8 +83,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           </span>
         </button>
 
-        {/* Center Mintora Curved Notch Navigation (6 pills, exact Mintora rhythm) */}
-        <div className="hidden lg:block notch notch--top absolute top-0 left-1/2 -translate-x-1/2 z-30">
+        {/* Center Mintora Curved Notch Navigation (6 pills, exact Mintora dead-center) */}
+        <div className="hidden lg:block notch notch--top">
           <nav
             aria-label="Primary navigation"
             className="flex items-center p-[5px] rounded-full bg-[var(--nav)] gap-0.5"
