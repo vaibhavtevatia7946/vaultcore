@@ -108,7 +108,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0e1f1a] text-slate-900 dark:text-zinc-100 flex flex-col transition-colors duration-200">
+    <div className="mintora-app-root h-dvh overflow-hidden bg-[#0e1f1a] text-slate-900 dark:text-zinc-100 flex flex-col transition-colors duration-200">
       {/* Top Navbar */}
       <Navbar
         audit={audit}
@@ -120,7 +120,7 @@ export default function Home() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main className="mintora-shell flex-1 max-w-[1640px] w-[calc(100%-24px)] mx-auto mt-0 mb-3 px-[22px] py-[10px] pb-28 md:pb-28 space-y-4">
+      <main className="mintora-shell mintora-scroll-region flex-1 min-h-0 overflow-y-auto overscroll-contain max-w-[1640px] w-[calc(100%-24px)] mx-auto mt-0 mb-0 px-[22px] py-[10px] pb-[22px] space-y-4">
         <section className="dashboard-enter mt-[6px] flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 px-1 pb-1">
           <div>
             <div className="dashboard-kicker flex items-center gap-2 mb-2">
@@ -281,6 +281,19 @@ export default function Home() {
             <ArchitectureViewer />
           </div>
         )}
+        {/* Minimal Footer */}
+        <footer className="border-t border-white/10 dark:border-zinc-800 py-5 bg-[#10251d] text-xs text-white/65 dark:text-zinc-500">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div className="flex items-center space-x-2">
+              <span className="font-semibold text-white dark:text-zinc-300">VaultCore</span>
+              <span>•</span>
+              <span>ACID Core Banking Concurrency Engine</span>
+            </div>
+            <div className="font-mono text-[11px] text-slate-400 dark:text-zinc-500">
+              Dijkstra Resource Ordering • NPCI RRN Idempotency • SHA-256 Merkle Chain
+            </div>
+          </div>
+        </footer>
       </main>
 
       <aside className="mintora-bottom-dock" aria-label="At a glance">
@@ -289,19 +302,6 @@ export default function Home() {
         <button onClick={() => setActiveTab('blockchain')} className="dock-item"><span className="dock-icon"><ShieldCheck className="w-5 h-5" /></span><span><strong>{audit?.isChainValid === false ? 'Chain check needed' : 'Chain verified'}</strong><small>{audit?.isChainValid === false ? 'Open Merkle explorer' : 'SHA-256 Merkle ledger'}</small></span><span className="dock-arrow">→</span></button>
       </aside>
 
-      {/* Minimal Footer */}
-      <footer className="mt-auto border-t border-white/10 dark:border-zinc-800 py-5 bg-[#10251d] text-xs text-white/65 dark:text-zinc-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center space-x-2">
-            <span className="font-semibold text-white dark:text-zinc-300">VaultCore</span>
-            <span>•</span>
-            <span>ACID Core Banking Concurrency Engine</span>
-          </div>
-          <div className="font-mono text-[11px] text-slate-400 dark:text-zinc-500">
-            Dijkstra Resource Ordering • NPCI RRN Idempotency • SHA-256 Merkle Chain
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
