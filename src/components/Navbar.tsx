@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="mintora-header relative z-20 mx-auto mt-3 w-[calc(100%-24px)] max-w-[1640px] rounded-t-[34px] bg-[#dff0e6]/95 dark:bg-[#101914]/95 backdrop-blur-xl">
+      <header className="mintora-header relative z-20 w-full bg-[#dff0e6]/95 dark:bg-[#101914]/95 backdrop-blur-xl">
         <div className="max-w-[1640px] mx-auto pl-[26px] pr-[18px] min-h-[74px] flex flex-wrap items-center justify-between gap-y-2">
           {/* Brand - Crisp & Authentic */}
           <div className="flex items-center space-x-3">
@@ -59,6 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Segmented Navigation Tabs (Stripe / Linear style) */}
+          <div className="mintora-top-notch">
           <nav className="hidden md:flex items-center p-[5px] bg-[#17624d] dark:bg-zinc-900 rounded-full border border-[#17624d] dark:border-zinc-800 text-sm font-medium overflow-x-auto">
             <button
               onClick={() => setActiveTab('dashboard')}
@@ -108,6 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="hidden sm:inline">Spec</span>
             </button>
           </nav>
+          </div>
 
           {/* Right Tools & Theme Controls */}
           <div className="flex items-center space-x-2">

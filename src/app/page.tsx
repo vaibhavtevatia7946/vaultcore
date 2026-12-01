@@ -108,7 +108,7 @@ export default function Home() {
   }
 
   return (
-    <div className="mintora-app-root h-dvh overflow-hidden bg-[#0e1f1a] text-slate-900 dark:text-zinc-100 flex flex-col transition-colors duration-200">
+    <div className="mintora-app-root h-[calc(100dvh-24px)] w-[calc(100%-24px)] mx-auto my-3 overflow-hidden rounded-[34px] bg-[#dff0e6] dark:bg-[#101914] text-slate-900 dark:text-zinc-100 flex flex-col transition-colors duration-200">
       {/* Top Navbar */}
       <Navbar
         audit={audit}
@@ -120,7 +120,7 @@ export default function Home() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main className="mintora-shell mintora-scroll-region flex-1 min-h-0 overflow-y-auto overscroll-contain max-w-[1640px] w-[calc(100%-24px)] mx-auto mt-0 mb-0 px-[22px] py-[10px] pb-[22px] space-y-4">
+      <main className="mintora-shell mintora-scroll-region flex-1 min-h-0 overflow-y-auto overscroll-contain max-w-[1640px] w-full mx-auto px-[22px] py-[10px] pb-[22px] space-y-4">
         <section className="dashboard-enter mt-[6px] flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 px-1 pb-1">
           <div>
             <div className="dashboard-kicker flex items-center gap-2 mb-2">
@@ -297,9 +297,15 @@ export default function Home() {
       </main>
 
       <aside className="mintora-bottom-dock" aria-label="At a glance">
-        <a href="#all-accounts" className="dock-item"><span className="dock-icon"><Landmark className="w-5 h-5" /></span><span><strong>{accounts.length} active accounts</strong><small>₹{totalLiquidity.toLocaleString('en-IN', { maximumFractionDigits: 0 })} total balance</small></span><span className="dock-arrow">→</span></a>
-        <a href="#ledger-stream" className="dock-item"><span className="dock-icon"><ReceiptText className="w-5 h-5" /></span><span><strong>{audit?.totalLedgerEntries ?? 0} ledger postings</strong><small>{audit?.totalTransactions ?? 0} settled transfers</small></span><span className="dock-arrow">→</span></a>
-        <button onClick={() => setActiveTab('blockchain')} className="dock-item"><span className="dock-icon"><ShieldCheck className="w-5 h-5" /></span><span><strong>{audit?.isChainValid === false ? 'Chain check needed' : 'Chain verified'}</strong><small>{audit?.isChainValid === false ? 'Open Merkle explorer' : 'SHA-256 Merkle ledger'}</small></span><span className="dock-arrow">→</span></button>
+        <div className="dock-notch dock-notch--left">
+          <a href="#all-accounts" className="dock-item"><span className="dock-icon"><Landmark className="w-5 h-5" /></span><span><strong>{accounts.length} active accounts</strong><small>₹{totalLiquidity.toLocaleString('en-IN', { maximumFractionDigits: 0 })} total balance</small></span><span className="dock-arrow">→</span></a>
+        </div>
+        <div className="dock-notch">
+          <a href="#ledger-stream" className="dock-item"><span className="dock-icon"><ReceiptText className="w-5 h-5" /></span><span><strong>{audit?.totalLedgerEntries ?? 0} ledger postings</strong><small>{audit?.totalTransactions ?? 0} settled transfers</small></span><span className="dock-arrow">→</span></a>
+        </div>
+        <div className="dock-notch dock-notch--right">
+          <button onClick={() => setActiveTab('blockchain')} className="dock-item"><span className="dock-icon"><ShieldCheck className="w-5 h-5" /></span><span><strong>{audit?.isChainValid === false ? 'Chain check needed' : 'Chain verified'}</strong><small>{audit?.isChainValid === false ? 'Open Merkle explorer' : 'SHA-256 Merkle ledger'}</small></span><span className="dock-arrow">→</span></button>
+        </div>
       </aside>
 
     </div>
