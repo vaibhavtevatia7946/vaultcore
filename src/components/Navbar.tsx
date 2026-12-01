@@ -87,13 +87,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
-                  className={`h-[40px] px-3.5 xl:px-4 rounded-full flex items-center gap-2 text-[13.5px] font-semibold transition-all whitespace-nowrap ${
+                  className={`h-[38px] px-3 xl:px-3.5 rounded-full flex items-center gap-1.5 text-[13px] font-semibold transition-all whitespace-nowrap ${
                     isActive
                       ? 'bg-[var(--nav-pill)] text-[var(--nav-pill-ink)] shadow-[0_6px_16px_-8px_rgba(0,0,0,0.5)]'
-                      : 'text-[var(--nav-ink)]/85 hover:text-[var(--nav-ink)] hover:bg-white/[0.06]'
+                      : 'text-[var(--nav-ink)] opacity-85 hover:opacity-100 hover:bg-white/[0.08]'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
                   <span>{label}</span>
                 </button>
               );
@@ -103,23 +103,24 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Right Tools */}
         <div className="flex items-center gap-1.5 ml-auto shrink-0">
-          {/* Live Audit Status Pill */}
+          {/* Live Audit Status Pill (compact icon+dot below 2xl so it never touches the center notch) */}
           <button
             type="button"
             onClick={() => setShowAuditModal(true)}
-            title="Inspect double-entry mathematical invariance proof"
-            className={`hidden sm:inline-flex items-center gap-2 h-[38px] px-3 rounded-[11px] text-[12px] font-semibold transition-colors ${
+            title={isHealthy ? 'Audit: 100% Balanced — Inspect mathematical proof' : 'Tamper Alert — Inspect Merkle chain'}
+            aria-label="Inspect audit invariance proof"
+            className={`hidden sm:inline-flex items-center gap-2 h-[38px] px-2.5 2xl:px-3 rounded-[11px] text-[12px] font-semibold transition-colors ${
               isHealthy
                 ? 'bg-[var(--card)] text-[var(--ink)] shadow-[0_0_0_1px_var(--line)] hover:bg-[var(--card-2)]'
                 : 'bg-[var(--bad-soft)] text-[var(--bad)] shadow-[0_0_0_1px_rgba(181,54,31,0.25)]'
             }`}
           >
             <span
-              className={`w-2 h-2 rounded-full ${
+              className={`w-2.5 h-2.5 rounded-full ${
                 isHealthy ? 'bg-[#137a5c] dark:bg-[#22a07b]' : 'bg-[#b5361f] animate-pulse'
               }`}
             />
-            <span className="hidden xl:inline">
+            <span className="hidden 2xl:inline">
               {isHealthy ? 'Audit Balanced' : 'Tamper Alert'}
             </span>
           </button>

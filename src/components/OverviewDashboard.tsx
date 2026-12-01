@@ -323,7 +323,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       icon: 'user',
     });
 
-    return items.slice(0, 5);
+    return items.slice(0, 3);
   }, [transactions, pendingHoldsCount, totalHeld, isHealthy, audit]);
 
   const getAccountIcon = (type: Account['type']) => {
@@ -438,7 +438,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           </div>
 
           <div className="divide-y divide-[var(--line)]">
-            {accounts.slice(0, 3).map((acc, idx) => {
+            {accounts.slice(0, 2).map((acc, idx) => {
               const Icon = getAccountIcon(acc.type);
               const palette = TILE_PALETTES[idx % TILE_PALETTES.length];
               const isSelected = featuredAccount?.id === acc.id;

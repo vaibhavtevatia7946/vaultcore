@@ -195,7 +195,7 @@ export default function Home() {
 
         {/* Scrollable Content Region */}
         <main className="flex-1 overflow-y-auto mintora-scroll">
-          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-[22px] pt-1 pb-5 space-y-4">
+          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-[22px] pt-1 pb-7 space-y-4">
             {/* Mintora Greeting / Page Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-0.5 pt-1">
               <div>
