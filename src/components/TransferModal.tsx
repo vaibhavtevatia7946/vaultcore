@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Account, Transaction, TwoPhaseHold } from '@/lib/types';
-import { Send, Key, RotateCcw, CheckCircle2, AlertCircle, Lock } from 'lucide-react';
+import { Key, RotateCcw, CheckCircle2, AlertCircle, X } from 'lucide-react';
 
 interface TransferModalProps {
   accounts: Account[];
@@ -12,6 +12,8 @@ interface TransferModalProps {
   setSourceId: (id: string) => void;
   setDestId: (id: string) => void;
   onTransferSuccess: () => void;
+  defaultMode?: 'INSTANT' | 'TWOPHASE';
+  onClose?: () => void;
 }
 
 export const TransferModal: React.FC<TransferModalProps> = ({
@@ -22,8 +24,10 @@ export const TransferModal: React.FC<TransferModalProps> = ({
   setSourceId,
   setDestId,
   onTransferSuccess,
+  defaultMode = 'INSTANT',
+  onClose,
 }) => {
-  const [mode, setMode] = useState<'INSTANT' | 'TWOPHASE'>('INSTANT');
+  const [mode, setMode] = useState<'INSTANT' | 'TWOPHASE'>(defaultMode);
   const [amount, setAmount] = useState<string>('1500.00');
   const [description, setDescription] = useState<string>('Vendor invoice settlement');
   const [idempotencyKey, setIdempotencyKey] = useState<string>('');
@@ -36,6 +40,10 @@ export const TransferModal: React.FC<TransferModalProps> = ({
     replayed?: boolean;
     error?: string;
   } | null>(null);
+
+  useEffect(() => {
+    setMode(defaultMode);
+  }, [defaultMode]);
 
   const generateNewKey = () => {
     const rrn = `RRN_${Date.now()}_${Math.floor(100000 + Math.random() * 900000)}`;
@@ -172,41 +180,54 @@ export const TransferModal: React.FC<TransferModalProps> = ({
   };
 
   return (
-    <div className="fintech-card p-5 space-y-4">
+    <div className="mintora-card p-5 space-y-4">
       {/* Header with Segment Toggle */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-zinc-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--line)]">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+          <h3 className="text-[15px] font-semibold text-[var(--ink)]">
             Payment Transfer
           </h3>
-          <p className="text-xs text-slate-500 dark:text-zinc-400">
+          <p className="text-[12px] text-[var(--muted)]">
             Atomic double-entry ledger settlement
           </p>
         </div>
 
-        <div className="flex items-center p-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700/80 text-xs">
-          <button
-            type="button"
-            onClick={() => setMode('INSTANT')}
-            className={`px-2.5 py-1 rounded text-[11px] font-medium transition-all ${
-              mode === 'INSTANT'
-                ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 shadow-sm'
-                : 'text-slate-500 dark:text-zinc-400'
-            }`}
-          >
-            Direct Transfer
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode('TWOPHASE')}
-            className={`px-2.5 py-1 rounded text-[11px] font-medium transition-all ${
-              mode === 'TWOPHASE'
-                ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 shadow-sm'
-                : 'text-slate-500 dark:text-zinc-400'
-            }`}
-          >
-            Pre-Auth Hold
-          </button>
+        <div className="flex items-center gap-2">
+          <div className="flex items-center p-[3px] rounded-[11px] bg-[var(--card-2)] text-[11.5px] font-semibold">
+            <button
+              type="button"
+              onClick={() => setMode('INSTANT')}
+              className={`px-2.5 py-1 rounded-[8px] transition-all ${
+                mode === 'INSTANT'
+                  ? 'bg-[var(--card)] text-[var(--ink)] shadow-sm'
+                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
+              }`}
+            >
+              Direct Transfer
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('TWOPHASE')}
+              className={`px-2.5 py-1 rounded-[8px] transition-all ${
+                mode === 'TWOPHASE'
+                  ? 'bg-[var(--card)] text-[var(--ink)] shadow-sm'
+                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
+              }`}
+            >
+              Pre-Auth Hold
+            </button>
+          </div>
+
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--card-2)] transition-colors"
+              aria-label="Close transfer dialog"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -214,13 +235,13 @@ export const TransferModal: React.FC<TransferModalProps> = ({
         {/* Payer and Payee selection */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-[11px] font-medium text-slate-700 dark:text-zinc-300 mb-1">
+            <label className="block text-[12px] font-semibold text-[var(--ink-2)] mb-1">
               Debit Account
             </label>
             <select
               value={sourceId}
               onChange={(e) => setSourceId(e.target.value)}
-              className="w-full bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-600 font-mono"
+              className="w-full bg-[var(--card-2)] border border-[var(--line)] rounded-[11px] px-3 py-2 text-[12.5px] text-[var(--ink)] font-medium focus:outline-none"
             >
               {accounts.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -231,13 +252,13 @@ export const TransferModal: React.FC<TransferModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-[11px] font-medium text-slate-700 dark:text-zinc-300 mb-1">
+            <label className="block text-[12px] font-semibold text-[var(--ink-2)] mb-1">
               Credit Account
             </label>
             <select
               value={destId}
               onChange={(e) => setDestId(e.target.value)}
-              className="w-full bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-600 font-mono"
+              className="w-full bg-[var(--card-2)] border border-[var(--line)] rounded-[11px] px-3 py-2 text-[12.5px] text-[var(--ink)] font-medium focus:outline-none"
             >
               {accounts.map((a) => (
                 <option key={a.id} value={a.id} disabled={a.id === sourceId}>
@@ -251,17 +272,23 @@ export const TransferModal: React.FC<TransferModalProps> = ({
         {/* Amount Input */}
         <div>
           <div className="flex items-center justify-between mb-1">
-            <label className="text-[11px] font-medium text-slate-700 dark:text-zinc-300">
+            <label className="text-[12px] font-semibold text-[var(--ink-2)]">
               Amount (INR)
             </label>
             {sourceAccount && (
-              <span className={`text-[11px] font-mono ${isInsufficient ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-slate-500 dark:text-zinc-400'}`}>
+              <span
+                className={`text-[11.5px] font-mono-num ${
+                  isInsufficient
+                    ? 'text-[var(--bad)] font-semibold'
+                    : 'text-[var(--muted)]'
+                }`}
+              >
                 Avail: ₹{sourceAccount.balance.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
               </span>
             )}
           </div>
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-zinc-500 font-medium text-sm">
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)] font-semibold text-[15px]">
               ₹
             </span>
             <input
@@ -270,19 +297,23 @@ export const TransferModal: React.FC<TransferModalProps> = ({
               min="1"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-full bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-lg pl-7 pr-3 py-2 text-sm font-mono-num font-semibold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-600"
+              className="w-full bg-[var(--card-2)] border border-[var(--line)] rounded-[11px] pl-8 pr-3 py-2 text-[15px] font-mono-num font-bold text-[var(--ink)] focus:outline-none"
               placeholder="0.00"
             />
           </div>
 
           {/* Quick preset chips */}
-          <div className="flex items-center space-x-1.5 mt-2">
+          <div className="flex items-center gap-1.5 mt-2">
             {['250', '650', '1500', '5000'].map((preset) => (
               <button
                 key={preset}
                 type="button"
                 onClick={() => setAmount(preset)}
-                className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 transition-colors"
+                className={`px-2.5 py-1 rounded-[8px] text-[11.5px] font-semibold font-mono-num transition-colors ${
+                  amount === preset
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent-text)]'
+                    : 'bg-[var(--card-2)] hover:bg-[var(--accent-soft)] text-[var(--ink-2)]'
+                }`}
               >
                 ₹{preset}
               </button>
@@ -292,31 +323,31 @@ export const TransferModal: React.FC<TransferModalProps> = ({
 
         {/* Description */}
         <div>
-          <label className="block text-[11px] font-medium text-slate-700 dark:text-zinc-300 mb-1">
+          <label className="block text-[12px] font-semibold text-[var(--ink-2)] mb-1">
             Memo / Remarks
           </label>
           <input
             type="text"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-600"
+            className="w-full bg-[var(--card-2)] border border-[var(--line)] rounded-[11px] px-3 py-2 text-[12.5px] text-[var(--ink)] focus:outline-none"
             placeholder="Reference description"
           />
         </div>
 
         {/* Idempotency Key */}
-        <div className="p-3 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-1.5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-slate-700 dark:text-zinc-300 flex items-center space-x-1">
-              <Key className="w-3 h-3 text-slate-400 dark:text-zinc-500" />
+        <div className="p-3 rounded-[13px] bg-[var(--card-2)] border border-[var(--line)] space-y-1.5">
+          <div className="flex items-center justify-between text-[12px]">
+            <span className="font-semibold text-[var(--ink-2)] flex items-center gap-1.5">
+              <Key className="w-3.5 h-3.5 text-[var(--accent-text)]" />
               <span>Idempotency Key (RRN)</span>
             </span>
             <button
               type="button"
               onClick={generateNewKey}
-              className="text-[11px] text-blue-600 dark:text-blue-400 hover:underline flex items-center space-x-0.5"
+              className="text-[11.5px] font-semibold text-[var(--accent-text)] hover:underline flex items-center gap-1"
             >
-              <RotateCcw className="w-2.5 h-2.5" />
+              <RotateCcw className="w-3 h-3" />
               <span>Regenerate</span>
             </button>
           </div>
@@ -324,7 +355,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
             type="text"
             value={idempotencyKey}
             onChange={(e) => setIdempotencyKey(e.target.value)}
-            className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded px-2 py-1 text-[11px] font-mono text-slate-700 dark:text-zinc-300 focus:outline-none"
+            className="w-full bg-[var(--card)] border border-[var(--line)] rounded-[9px] px-2.5 py-1.5 text-[11.5px] font-mono text-[var(--ink)] focus:outline-none"
           />
         </div>
 
@@ -332,7 +363,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
         <button
           type="submit"
           disabled={isSubmitting || Boolean(isInsufficient) || !amount || Number(amount) <= 0}
-          className="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+          className="w-full h-[42px] rounded-[11px] bg-[var(--accent)] hover:bg-[var(--accent-hi)] text-white text-[13.5px] font-semibold shadow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <span>Processing Transaction...</span>
@@ -349,18 +380,18 @@ export const TransferModal: React.FC<TransferModalProps> = ({
       {/* Result Callout */}
       {lastResult && (
         <div
-          className={`p-3 rounded-lg border text-xs flex items-start space-x-2 ${
+          className={`p-3 rounded-[12px] text-[12.5px] flex items-start gap-2.5 ${
             lastResult.success
-              ? 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900/40 text-emerald-900 dark:text-emerald-300'
-              : 'bg-rose-50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900/40 text-rose-900 dark:text-rose-300'
+              ? 'bg-[var(--good-soft)] text-[var(--good)]'
+              : 'bg-[var(--bad-soft)] text-[var(--bad)]'
           }`}
         >
           {lastResult.success ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
           ) : (
-            <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           )}
-          <div className="space-y-0.5 text-xs">
+          <div className="space-y-0.5">
             <div className="font-semibold">
               {lastResult.success
                 ? mode === 'INSTANT'
@@ -370,10 +401,10 @@ export const TransferModal: React.FC<TransferModalProps> = ({
                   : 'Pre-Auth Hold Placed'
                 : 'Transaction Failed'}
             </div>
-            <div className="opacity-90 font-mono text-[11px]">
+            <div className="opacity-90 font-mono text-[11.5px]">
               {lastResult.error ||
                 (lastResult.tx &&
-                  `Txn: ${lastResult.tx.id} • ${lastResult.tx.executionTimeMs}ms`)}
+                  `Txn: ${lastResult.tx.id} · ${lastResult.tx.executionTimeMs}ms`)}
             </div>
           </div>
         </div>
@@ -381,10 +412,10 @@ export const TransferModal: React.FC<TransferModalProps> = ({
 
       {/* Two-Phase Holds Table */}
       {mode === 'TWOPHASE' && activeHolds.filter((h) => h.status === 'HELD').length > 0 && (
-        <div className="pt-3 border-t border-slate-200 dark:border-zinc-800 space-y-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-zinc-200">
+        <div className="pt-3 border-t border-[var(--line)] space-y-2">
+          <div className="flex items-center justify-between text-[12.5px] font-semibold text-[var(--ink)]">
             <span>Pending Pre-Auth Holds</span>
-            <span className="font-mono text-slate-500">
+            <span className="font-mono-num text-[var(--muted)]">
               {activeHolds.filter((h) => h.status === 'HELD').length}
             </span>
           </div>
@@ -395,29 +426,31 @@ export const TransferModal: React.FC<TransferModalProps> = ({
               .map((hold) => (
                 <div
                   key={hold.id}
-                  className="p-2.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 flex items-center justify-between text-xs"
+                  className="p-3 rounded-[12px] bg-[var(--card-2)] border border-[var(--line)] flex items-center justify-between text-[12px]"
                 >
                   <div>
-                    <div className="font-medium text-slate-900 dark:text-zinc-100 font-mono">
+                    <div className="font-bold text-[var(--ink)] font-mono-num">
                       ₹{hold.amount.toLocaleString('en-IN')}
                     </div>
-                    <div className="text-[11px] text-slate-500 dark:text-zinc-400">
-                      {hold.sourceAccountName} ➔ {hold.destinationAccountName}
+                    <div className="text-[11.5px] text-[var(--muted)]">
+                      {hold.sourceAccountName} → {hold.destinationAccountName}
                     </div>
                   </div>
 
-                  <div className="flex items-center space-x-1.5">
+                  <div className="flex items-center gap-1.5">
                     <button
+                      type="button"
                       onClick={() => handleCaptureHold(hold.id)}
                       disabled={holdActionLoading === hold.id}
-                      className="px-2 py-1 rounded bg-slate-900 dark:bg-zinc-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-zinc-900 text-[10px] font-medium"
+                      className="px-2.5 py-1 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hi)] text-white text-[11px] font-semibold"
                     >
                       Capture
                     </button>
                     <button
+                      type="button"
                       onClick={() => handleVoidHold(hold.id)}
                       disabled={holdActionLoading === hold.id}
-                      className="px-2 py-1 rounded border border-slate-200 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-400 text-[10px]"
+                      className="px-2.5 py-1 rounded-[8px] bg-[var(--card)] border border-[var(--line)] hover:bg-[var(--bad-soft)] text-[var(--ink-2)] text-[11px] font-semibold"
                     >
                       Void
                     </button>

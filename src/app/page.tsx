@@ -1,18 +1,27 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Account, Transaction, LedgerEntry, InvariantAudit, TwoPhaseHold } from '@/lib/types';
-import { Navbar } from '../components/Navbar';
+import {
+  Account,
+  Transaction,
+  LedgerEntry,
+  InvariantAudit,
+  TwoPhaseHold,
+} from '@/lib/types';
+import { Navbar, VaultTab } from '../components/Navbar';
+import { BottomDock } from '../components/BottomDock';
+import { OverviewDashboard } from '../components/OverviewDashboard';
 import { WalletCards } from '../components/WalletCards';
 import { TransferModal } from '../components/TransferModal';
 import { LiveLedgerStream } from '../components/LiveLedgerStream';
 import { ConcurrencyStressTester } from '../components/ConcurrencyStressTester';
 import { ArchitectureViewer } from '../components/ArchitectureViewer';
 import { MerkleChainExplorer } from '../components/MerkleChainExplorer';
-import { ShieldCheck, Database, Zap, Layers, AlertCircle } from 'lucide-react';
+import { UpiQrModal } from '../components/UpiQrModal';
+import { Download, Plus } from 'lucide-react';
 
 export default function Home() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [ledgerEntries, setLedgerEntries] = useState<LedgerEntry[]>([]);
@@ -20,10 +29,15 @@ export default function Home() {
   const [audit, setAudit] = useState<InvariantAudit | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isResetting, setIsResetting] = useState<boolean>(false);
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'stress-test' | 'blockchain' | 'architecture'>('dashboard');
+  const [activeTab, setActiveTab] = useState<VaultTab>('dashboard');
 
   const [selectedSourceId, setSelectedSourceId] = useState<string>('');
   const [selectedDestId, setSelectedDestId] = useState<string>('');
+
+  // Quick-action modals from Overview
+  const [transferModalOpen, setTransferModalOpen] = useState(false);
+  const [transferModalMode, setTransferModalMode] = useState<'INSTANT' | 'TWOPHASE'>('INSTANT');
+  const [qrModalAccount, setQrModalAccount] = useState<Account | null>(null);
 
   useEffect(() => {
     try {
@@ -53,11 +67,19 @@ export default function Home() {
       const res = await fetch('/api/accounts');
       if (res.ok) {
         const data = await res.json();
-        setAccounts(data.accounts || []);
+        const loadedAccounts: Account[] = data.accounts || [];
+        setAccounts(loadedAccounts);
         setTransactions(data.transactions || []);
         setLedgerEntries(data.ledgerEntries || []);
         setActiveHolds(data.activeHolds || []);
         setAudit(data.audit || null);
+
+        if (!selectedSourceId && loadedAccounts.length > 0) {
+          setSelectedSourceId(loadedAccounts[0].id);
+        }
+        if (!selectedDestId && loadedAccounts.length > 1) {
+          setSelectedDestId(loadedAccounts[1].id);
+        }
       }
     } catch (err) {
       console.error('Failed to load ledger state', err);
@@ -91,158 +113,259 @@ export default function Home() {
     if (destId) setSelectedDestId(destId);
   };
 
+  const handleOpenTransferModal = (
+    mode: 'INSTANT' | 'TWOPHASE' = 'INSTANT',
+    sourceId?: string
+  ) => {
+    setTransferModalMode(mode);
+    if (sourceId) setSelectedSourceId(sourceId);
+    setTransferModalOpen(true);
+  };
+
+  const exportStatementCsv = () => {
+    if (ledgerEntries.length === 0) return;
+    const headers = [
+      'Entry ID',
+      'Transaction ID',
+      'Account Name',
+      'VPA',
+      'Type',
+      'Amount (INR)',
+      'Balance After (INR)',
+      'SHA256 Hash',
+      'Timestamp',
+    ];
+    const rows = ledgerEntries.map((e) => [
+      e.id,
+      e.transactionId,
+      `"${e.accountName}"`,
+      `"${e.vpa || ''}"`,
+      e.type,
+      e.amount.toFixed(2),
+      e.balanceAfter.toFixed(2),
+      e.hash,
+      e.createdAt,
+    ]);
+    const csvContent =
+      'data:text/csv;charset=utf-8,' +
+      [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    const link = document.createElement('a');
+    link.setAttribute('href', encodeURI(csvContent));
+    link.setAttribute('download', `vaultcore_statement_${Date.now()}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   const totalLiquidity = accounts.reduce((acc, a) => acc + a.balance, 0);
-  const totalHeld = accounts.reduce((acc, a) => acc + (a.heldBalance || 0), 0);
   const isHealthy = audit?.isBalanced && audit?.isChainValid !== false;
+
+  const formattedToday = new Date().toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#09090b] flex flex-col items-center justify-center space-y-2">
-        <div className="w-6 h-6 border-2 border-slate-300 dark:border-zinc-700 border-t-blue-600 rounded-full animate-spin" />
-        <span className="text-xs font-mono text-slate-500 dark:text-zinc-400">Loading ledger state...</span>
+      <div className="mintora-app flex items-center justify-center">
+        <div className="mintora-frame w-full items-center justify-center gap-3">
+          <div className="w-7 h-7 border-[2.5px] border-[var(--line-2)] border-t-[var(--accent)] rounded-full animate-spin" />
+          <span className="text-[13px] font-semibold text-[var(--muted)]">
+            Synchronizing VaultCore ledger...
+          </span>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200">
-      {/* Top Navbar */}
-      <Navbar
-        audit={audit}
-        onReset={handleReset}
-        isResetting={isResetting}
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
-      />
+    <div className="mintora-app">
+      <div className="mintora-frame">
+        {/* Top Header + Curved Notch */}
+        <Navbar
+          audit={audit}
+          onReset={handleReset}
+          isResetting={isResetting}
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+        />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        {/* Crisp Metrics Strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <div className="fintech-card p-3.5 space-y-1">
-            <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
-              Total Liquidity
-            </span>
-            <div className="text-xl font-bold font-mono-num text-slate-900 dark:text-zinc-100">
-              ₹{totalLiquidity.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-            </div>
-            <span className="text-[10px] text-slate-400 dark:text-zinc-500 font-mono">
-              Across {accounts.length} core entities
-            </span>
-          </div>
-
-          <div className="fintech-card p-3.5 space-y-1">
-            <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
-              Audit Invariance
-            </span>
-            <div
-              className={`text-xl font-bold font-mono flex items-center space-x-1.5 ${
-                isHealthy ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600'
-              }`}
-            >
-              <span>{isHealthy ? 'Balanced' : 'Drift Alert'}</span>
-            </div>
-            <span className="text-[10px] text-slate-400 dark:text-zinc-500 font-mono">
-              Delta: ₹{audit?.delta ?? 0} {totalHeld > 0 ? `(₹${totalHeld} held)` : ''}
-            </span>
-          </div>
-
-          <div className="fintech-card p-3.5 space-y-1">
-            <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
-              Ledger Postings
-            </span>
-            <div className="text-xl font-bold font-mono-num text-slate-900 dark:text-zinc-100">
-              {audit?.totalLedgerEntries ?? 0}
-            </div>
-            <span className="text-[10px] text-slate-400 dark:text-zinc-500 font-mono">
-              {audit?.totalTransactions ?? 0} settled transactions
-            </span>
-          </div>
-
-          <div className="fintech-card p-3.5 space-y-1">
-            <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
-              Transaction Isolation
-            </span>
-            <div className="text-xl font-bold font-mono text-blue-600 dark:text-blue-400">
-              SERIALIZABLE
-            </div>
-            <span className="text-[10px] text-slate-400 dark:text-zinc-500 font-mono">
-              Ordered row locks
-            </span>
-          </div>
-        </div>
-
-        {/* Tab 1: Accounts Dashboard */}
-        {activeTab === 'dashboard' && (
-          <div className="space-y-6">
-            <WalletCards
-              accounts={accounts}
-              onSelectTransfer={handleSelectTransfer}
-              selectedSourceId={selectedSourceId}
-              onRefresh={fetchData}
-            />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-5">
-                <TransferModal
-                  accounts={accounts}
-                  activeHolds={activeHolds}
-                  sourceId={selectedSourceId}
-                  destId={selectedDestId}
-                  setSourceId={setSelectedSourceId}
-                  setDestId={setSelectedDestId}
-                  onTransferSuccess={fetchData}
-                />
+        {/* Scrollable Content Region */}
+        <main className="flex-1 overflow-y-auto mintora-scroll">
+          <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-[22px] pt-1 pb-5 space-y-4">
+            {/* Mintora Greeting / Page Header */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-0.5 pt-1">
+              <div>
+                <h1 className="text-[26px] sm:text-[31px] font-semibold tracking-[-0.025em] leading-[1.08] text-[var(--ink)]">
+                  {activeTab === 'dashboard' && 'Good morning, Vault operator'}
+                  {activeTab === 'accounts' && 'Accounts & Wallets'}
+                  {activeTab === 'ledger' && 'Double-Entry Ledger'}
+                  {activeTab === 'stress-test' && 'Concurrency Stress Lab'}
+                  {activeTab === 'blockchain' && 'SHA-256 Merkle Chain'}
+                  {activeTab === 'architecture' && 'Architecture & Spec'}
+                </h1>
+                <p className="text-[13.5px] text-[var(--muted)] mt-1">
+                  {formattedToday} ·{' '}
+                  <span className="font-semibold text-[var(--ink-2)] font-mono-num">
+                    ₹{totalLiquidity.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </span>{' '}
+                  {isHealthy
+                    ? `across ${accounts.length} core entities · integrity verified.`
+                    : 'integrity check flagged — inspect Merkle chain.'}
+                </p>
               </div>
 
-              <div className="lg:col-span-7">
-                <LiveLedgerStream
-                  entries={ledgerEntries}
-                  transactions={transactions}
-                  audit={audit}
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={exportStatementCsv}
+                  className="h-[40px] px-4 rounded-[11px] bg-[var(--card)] shadow-[0_0_0_1px_var(--line)] hover:bg-[var(--card-2)] text-[var(--ink)] text-[13.5px] font-semibold inline-flex items-center gap-2 transition-colors"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Statement</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleOpenTransferModal('INSTANT', selectedSourceId)}
+                  className="h-[40px] px-4 rounded-[11px] bg-[var(--accent)] hover:bg-[var(--accent-hi)] text-white text-[13.5px] font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors"
+                >
+                  <Plus className="w-4 h-4 stroke-[2.4]" />
+                  <span>New</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Tab 1: Exact Mintora 3-Column Bento Overview */}
+            {activeTab === 'dashboard' && (
+              <OverviewDashboard
+                accounts={accounts}
+                transactions={transactions}
+                ledgerEntries={ledgerEntries}
+                activeHolds={activeHolds}
+                audit={audit}
+                selectedAccountId={selectedSourceId}
+                onSelectAccount={setSelectedSourceId}
+                onOpenTransferModal={handleOpenTransferModal}
+                onOpenQrModal={(acc) => setQrModalAccount(acc)}
+                onNavigate={setActiveTab}
+              />
+            )}
+
+            {/* Tab 2: Accounts & Inline Transfer Workbench */}
+            {activeTab === 'accounts' && (
+              <div className="space-y-5">
+                <WalletCards
+                  accounts={accounts}
+                  onSelectTransfer={(src, dst) => {
+                    handleSelectTransfer(src, dst);
+                  }}
+                  selectedSourceId={selectedSourceId}
                   onRefresh={fetchData}
                 />
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                  <div className="lg:col-span-5">
+                    <TransferModal
+                      accounts={accounts}
+                      activeHolds={activeHolds}
+                      sourceId={selectedSourceId}
+                      destId={selectedDestId}
+                      setSourceId={setSelectedSourceId}
+                      setDestId={setSelectedDestId}
+                      onTransferSuccess={fetchData}
+                    />
+                  </div>
+                  <div className="lg:col-span-7">
+                    <LiveLedgerStream
+                      entries={ledgerEntries}
+                      transactions={transactions}
+                      audit={audit}
+                      onRefresh={fetchData}
+                    />
+                  </div>
+                </div>
               </div>
-            </div>
+            )}
+
+            {/* Tab 3: Full Ledger */}
+            {activeTab === 'ledger' && (
+              <LiveLedgerStream
+                entries={ledgerEntries}
+                transactions={transactions}
+                audit={audit}
+                onRefresh={fetchData}
+              />
+            )}
+
+            {/* Tab 4: Concurrency Stress Lab */}
+            {activeTab === 'stress-test' && (
+              <ConcurrencyStressTester
+                onSimulationFinished={fetchData}
+                audit={audit}
+                accounts={accounts}
+              />
+            )}
+
+            {/* Tab 5: Merkle Chain */}
+            {activeTab === 'blockchain' && (
+              <MerkleChainExplorer
+                entries={ledgerEntries}
+                audit={audit}
+                onRefresh={fetchData}
+              />
+            )}
+
+            {/* Tab 6: Architecture Spec */}
+            {activeTab === 'architecture' && <ArchitectureViewer />}
           </div>
-        )}
+        </main>
 
-        {/* Tab 2: Concurrency Stress Tester */}
-        {activeTab === 'stress-test' && (
-          <ConcurrencyStressTester
-            onSimulationFinished={fetchData}
-            audit={audit}
-            accounts={accounts}
-          />
-        )}
+        {/* Bottom 3-Card Notched Floating Dock */}
+        <BottomDock
+          accountsCount={accounts.length}
+          totalLiquidity={totalLiquidity}
+          audit={audit}
+          onNavigate={setActiveTab}
+        />
+      </div>
 
-        {/* Tab 3: Merkle Blockchain Explorer */}
-        {activeTab === 'blockchain' && (
-          <MerkleChainExplorer
-            entries={ledgerEntries}
-            audit={audit}
-            onRefresh={fetchData}
-          />
-        )}
-
-        {/* Tab 4: Architecture & Spec */}
-        {activeTab === 'architecture' && <ArchitectureViewer />}
-      </main>
-
-      {/* Minimal Footer */}
-      <footer className="mt-auto border-t border-slate-200 dark:border-zinc-800 py-4 bg-white dark:bg-[#09090b] text-xs text-slate-500 dark:text-zinc-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center space-x-2">
-            <span className="font-semibold text-slate-700 dark:text-zinc-300">VaultCore</span>
-            <span>•</span>
-            <span>ACID Core Banking Concurrency Engine</span>
-          </div>
-          <div className="font-mono text-[11px] text-slate-400 dark:text-zinc-500">
-            Dijkstra Resource Ordering • NPCI RRN Idempotency • SHA-256 Merkle Chain
+      {/* Quick Transfer Modal (triggered from + New or Quick Actions) */}
+      {transferModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm animate-fade-in">
+          <div className="max-w-lg w-full animate-fade-in-modal">
+            <TransferModal
+              accounts={accounts}
+              activeHolds={activeHolds}
+              sourceId={selectedSourceId}
+              destId={selectedDestId}
+              setSourceId={setSelectedSourceId}
+              setDestId={setSelectedDestId}
+              defaultMode={transferModalMode}
+              onClose={() => setTransferModalOpen(false)}
+              onTransferSuccess={() => {
+                fetchData();
+              }}
+            />
           </div>
         </div>
-      </footer>
+      )}
+
+      {/* Quick UPI QR Soundbox Modal */}
+      {qrModalAccount && (
+        <UpiQrModal
+          account={qrModalAccount}
+          allAccounts={accounts}
+          isOpen={Boolean(qrModalAccount)}
+          onClose={() => setQrModalAccount(null)}
+          onPaymentComplete={() => {
+            fetchData();
+            setQrModalAccount(null);
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -72,50 +72,52 @@ export const LiveLedgerStream: React.FC<LiveLedgerStreamProps> = ({
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3.5">
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+          <h3 className="text-[16px] font-semibold text-[var(--ink)]">
             Immutable Double-Entry Ledger
           </h3>
-          <p className="text-xs text-slate-500 dark:text-zinc-400">
-            Append-only audit trail with cryptographic hash chaining
+          <p className="text-[12.5px] text-[var(--muted)]">
+            Append-only audit trail with cryptographic SHA-256 hash chaining ({transactions.length} settled txns)
           </p>
         </div>
 
-        <div className="flex items-center space-x-2">
-          {/* View mode toggle */}
-          <div className="flex items-center p-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700/80 text-xs">
+        <div className="flex items-center gap-2">
+          <div className="flex items-center p-[3px] rounded-[11px] bg-[var(--card)] shadow-[0_0_0_1px_var(--line)] text-[12px] font-semibold">
             <button
+              type="button"
               onClick={() => setViewMode('TABLE')}
-              className={`flex items-center space-x-1 px-2.5 py-1 rounded text-[11px] font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-[8px] transition-all ${
                 viewMode === 'TABLE'
-                  ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 shadow-sm'
-                  : 'text-slate-500 dark:text-zinc-400'
+                  ? 'bg-[var(--card-2)] text-[var(--ink)] shadow-sm'
+                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
               }`}
             >
-              <TableIcon className="w-3 h-3" />
+              <TableIcon className="w-3.5 h-3.5" />
               <span>Table</span>
             </button>
             <button
+              type="button"
               onClick={() => setViewMode('CHAIN')}
-              className={`flex items-center space-x-1 px-2.5 py-1 rounded text-[11px] font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-[8px] transition-all ${
                 viewMode === 'CHAIN'
-                  ? 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 shadow-sm'
-                  : 'text-slate-500 dark:text-zinc-400'
+                  ? 'bg-[var(--card-2)] text-[var(--ink)] shadow-sm'
+                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
               }`}
             >
-              <Layers className="w-3 h-3" />
+              <Layers className="w-3.5 h-3.5" />
               <span>Merkle Chain</span>
             </button>
           </div>
 
           <button
+            type="button"
             onClick={exportCSV}
-            className="flex items-center space-x-1 px-2.5 py-1 rounded-md border border-slate-200 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-medium transition-colors"
+            className="flex items-center gap-1.5 h-[36px] px-3 rounded-[10px] bg-[var(--card)] shadow-[0_0_0_1px_var(--line)] hover:bg-[var(--card-2)] text-[var(--ink)] text-[12px] font-semibold transition-colors"
           >
-            <Download className="w-3 h-3" />
+            <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
           </button>
         </div>
@@ -124,29 +126,30 @@ export const LiveLedgerStream: React.FC<LiveLedgerStreamProps> = ({
       {viewMode === 'CHAIN' ? (
         <MerkleChainExplorer entries={entries} audit={audit} onRefresh={onRefresh} />
       ) : (
-        <div className="fintech-card overflow-hidden">
+        <div className="mintora-card overflow-hidden">
           {/* Controls toolbar */}
-          <div className="p-3 border-b border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <div className="relative w-full sm:w-64">
-              <Search className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+          <div className="p-3.5 border-b border-[var(--line)] flex flex-col sm:flex-row items-center justify-between gap-2.5">
+            <div className="relative w-full sm:w-72">
+              <Search className="w-4 h-4 text-[var(--muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search account or txn..."
+                placeholder="Search account, VPA, or txn..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-md pl-8 pr-3 py-1 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-blue-600 font-mono"
+                className="w-full bg-[var(--card-2)] border border-[var(--line)] rounded-[10px] pl-9 pr-3 py-1.5 text-[12.5px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center space-x-1 self-end sm:self-auto text-xs">
+            <div className="flex items-center p-[3px] rounded-[10px] bg-[var(--card-2)] self-end sm:self-auto text-[11.5px] font-semibold">
               {(['ALL', 'DEBIT', 'CREDIT'] as const).map((type) => (
                 <button
                   key={type}
+                  type="button"
                   onClick={() => setFilterType(type)}
-                  className={`px-2 py-0.5 rounded text-[11px] font-mono transition-colors ${
+                  className={`px-3 py-1 rounded-[8px] transition-all ${
                     filterType === type
-                      ? 'bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-semibold'
-                      : 'text-slate-500 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800'
+                      ? 'bg-[var(--card)] text-[var(--ink)] shadow-sm'
+                      : 'text-[var(--muted)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {type}
@@ -156,72 +159,74 @@ export const LiveLedgerStream: React.FC<LiveLedgerStreamProps> = ({
           </div>
 
           {/* Table Container */}
-          <div className="overflow-x-auto max-h-[460px] overflow-y-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-zinc-900/60 border-b border-slate-200 dark:border-zinc-800 text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-wider sticky top-0 z-10">
+          <div className="overflow-x-auto max-h-[500px] overflow-y-auto mintora-scroll">
+            <table className="w-full text-left text-[12.5px]">
+              <thead className="bg-[var(--card-2)] border-b border-[var(--line)] text-[11px] font-semibold text-[var(--muted)] uppercase tracking-wider sticky top-0 z-10">
                 <tr>
-                  <th className="py-2.5 px-3">Time</th>
-                  <th className="py-2.5 px-3">Txn ID</th>
-                  <th className="py-2.5 px-3">Account & VPA</th>
-                  <th className="py-2.5 px-3">Entry</th>
-                  <th className="py-2.5 px-3 text-right">Amount (₹)</th>
-                  <th className="py-2.5 px-3 text-right">Balance After</th>
-                  <th className="py-2.5 px-3 font-mono">Merkle Hash</th>
+                  <th className="py-3 px-4">Time</th>
+                  <th className="py-3 px-4">Txn ID</th>
+                  <th className="py-3 px-4">Account & VPA</th>
+                  <th className="py-3 px-4">Entry</th>
+                  <th className="py-3 px-4 text-right">Amount (₹)</th>
+                  <th className="py-3 px-4 text-right">Balance After</th>
+                  <th className="py-3 px-4">Merkle Hash</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-zinc-800/80 font-mono">
+              <tbody className="divide-y divide-[var(--line)]">
                 {filteredEntries.slice(0, 50).map((entry) => {
                   const isDebit = entry.type === 'DEBIT';
 
                   return (
                     <tr
                       key={entry.id}
-                      className={`hover:bg-slate-50/70 dark:hover:bg-zinc-900/40 transition-colors ${
-                        entry.isTampered ? 'bg-rose-50 dark:bg-rose-950/20' : ''
+                      className={`hover:bg-[var(--card-2)]/60 transition-colors ${
+                        entry.isTampered ? 'bg-[var(--bad-soft)]' : ''
                       }`}
                     >
-                      <td className="py-2.5 px-3 text-slate-500 dark:text-zinc-400 text-[11px]">
+                      <td className="py-3 px-4 text-[var(--muted)] text-[12px] font-mono-num whitespace-nowrap">
                         {new Date(entry.createdAt).toLocaleTimeString('en-IN')}
                       </td>
-                      <td className="py-2.5 px-3 text-slate-700 dark:text-zinc-300 font-medium">
+                      <td className="py-3 px-4 text-[var(--ink-2)] font-mono text-[12px] font-medium whitespace-nowrap">
                         {entry.transactionId.replace('upi_', '')}
                       </td>
-                      <td className="py-2.5 px-3 text-slate-900 dark:text-zinc-100 font-sans">
-                        <span className="font-medium">{entry.accountName}</span>
+                      <td className="py-3 px-4">
+                        <div className="font-semibold text-[var(--ink)]">{entry.accountName}</div>
+                        <div className="text-[11px] text-[var(--muted)] font-mono-num">{entry.vpa}</div>
                       </td>
-                      <td className="py-2.5 px-3">
+                      <td className="py-3 px-4">
                         <span
-                          className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                          className={`inline-block px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
                             isDebit
-                              ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400'
-                              : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400'
+                              ? 'bg-[var(--bad-soft)] text-[var(--bad)]'
+                              : 'bg-[var(--good-soft)] text-[var(--good)]'
                           }`}
                         >
                           {entry.type}
                         </span>
                       </td>
                       <td
-                        className={`py-2.5 px-3 text-right font-medium font-mono-num ${
-                          isDebit
-                            ? 'text-rose-600 dark:text-rose-400'
-                            : 'text-emerald-600 dark:text-emerald-400'
+                        className={`py-3 px-4 text-right font-bold font-mono-num whitespace-nowrap ${
+                          isDebit ? 'text-[var(--bad)]' : 'text-[var(--good)]'
                         }`}
                       >
-                        {isDebit ? '-' : '+'}₹
+                        {isDebit ? '− ' : '+ '}₹
                         {entry.amount.toLocaleString('en-IN', {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
                         })}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-slate-600 dark:text-zinc-300 font-mono-num">
+                      <td className="py-3 px-4 text-right text-[var(--ink)] font-semibold font-mono-num whitespace-nowrap">
                         ₹
                         {entry.balanceAfter.toLocaleString('en-IN', {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
                         })}
                       </td>
-                      <td className="py-2.5 px-3 text-slate-400 dark:text-zinc-500 text-[11px] truncate max-w-[120px]" title={entry.hash}>
-                        <span className={entry.isTampered ? 'text-rose-600 font-bold' : ''}>
+                      <td
+                        className="py-3 px-4 text-[var(--muted)] font-mono text-[11.5px] truncate max-w-[140px]"
+                        title={entry.hash}
+                      >
+                        <span className={entry.isTampered ? 'text-[var(--bad)] font-bold' : ''}>
                           {entry.hash.substring(0, 12)}...
                         </span>
                       </td>

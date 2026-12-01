@@ -3,81 +3,348 @@
 @tailwind utilities;
 
 :root {
-  --bg-app: #f8fafc;
-  --bg-card: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --border-app: #e2e8f0;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --brand-primary: #0066ff;
-  --brand-hover: #0052cc;
+  --font: 'Urbanist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Mintora Light Tokens */
+  --ground: #0e1f1a;
+  --bg: #dff0e6;
+  --card: #fbfdfc;
+  --card-2: #eef6f1;
+  --card-3: rgba(16, 35, 28, 0.06);
+  --dark-card: #12241e;
+  --dark-ink: #eaf5ef;
+  --dark-muted: #a9c2b7;
+  --k-card: #13231d;
+
+  --ink: #10231c;
+  --ink-2: #2b463b;
+  --muted: #52675d;
+  --line: rgba(16, 35, 28, 0.09);
+  --line-2: rgba(16, 35, 28, 0.17);
+
+  --accent: #137a5c;
+  --accent-hi: #0e6a4f;
+  --accent-soft: rgba(19, 122, 92, 0.12);
+  --accent-text: #106b51;
+  --accent2: #2f62d6;
+  --accent2-soft: rgba(47, 98, 214, 0.12);
+  --accent2-text: #2a58c2;
+
+  --good: #1a7033;
+  --good-soft: rgba(31, 122, 58, 0.12);
+  --bad: #b5361f;
+  --bad-soft: rgba(193, 61, 41, 0.11);
+  --warn: #8f5a00;
+  --warn-soft: rgba(168, 117, 8, 0.12);
+
+  --nav: #114335;
+  --nav-ink: #e3f3eb;
+  --nav-pill: #f2faf6;
+  --nav-pill-ink: #0c3529;
+  --stat: #124d3c;
+  --stat-ink: #ffffff;
+
+  --qa-send: #a7e3c6;
+  --qa-funds: #a9d4f2;
+  --qa-bills: #f2d27e;
+  --qa-fx: #f4b49c;
+  --qa-ink: #10231c;
+
+  --card-shadow: 0 0 0 1px rgba(16, 35, 28, 0.085), 0 1px 2px rgba(14, 40, 30, 0.05), 0 12px 30px -18px rgba(14, 50, 36, 0.22);
 }
 
 .dark {
-  --bg-app: #09090b;
-  --bg-card: #121215;
-  --bg-subtle: #18181b;
-  --border-app: #27272a;
-  --text-main: #f4f4f5;
-  --text-muted: #a1a1aa;
-  --brand-primary: #2563eb;
-  --brand-hover: #1d4ed8;
+  --ground: #060e0b;
+  --bg: #0c1b16;
+  --card: #12241e;
+  --card-2: #172e26;
+  --card-3: rgba(234, 245, 239, 0.07);
+  --dark-card: #0a1712;
+  --dark-ink: #eaf5ef;
+  --dark-muted: #8fb0a1;
+  --k-card: #0a1712;
+
+  --ink: #eaf5ef;
+  --ink-2: #c5ded2;
+  --muted: #8fb0a1;
+  --line: rgba(234, 245, 239, 0.09);
+  --line-2: rgba(234, 245, 239, 0.18);
+
+  --accent: #22a07b;
+  --accent-hi: #1b8868;
+  --accent-soft: rgba(34, 160, 123, 0.16);
+  --accent-text: #5cd4ae;
+  --accent2: #5b8af0;
+  --accent2-soft: rgba(91, 138, 240, 0.16);
+  --accent2-text: #8ab0ff;
+
+  --good: #4ade80;
+  --good-soft: rgba(74, 222, 128, 0.14);
+  --bad: #fb7185;
+  --bad-soft: rgba(251, 113, 133, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+
+  --nav: #0e352a;
+  --nav-ink: #cfe7db;
+  --nav-pill: #dff0e6;
+  --nav-pill-ink: #0a2920;
+  --stat: #114335;
+  --stat-ink: #ffffff;
+
+  --card-shadow: 0 0 0 1px rgba(234, 245, 239, 0.08), 0 12px 30px -18px rgba(0, 0, 0, 0.55);
 }
 
+html,
 body {
-  background-color: var(--bg-app);
-  color: var(--text-main);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
-  letter-spacing: -0.011em;
-  overflow-x: hidden;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-/* Professional enterprise card styling - Flat, 1px crisp borders, zero cheesy gradients */
-.fintech-card {
-  border: 1px solid var(--border-app);
-  background-color: var(--bg-card);
-  border-radius: 0.75rem;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.fintech-card:hover {
-  border-color: #cbd5e1;
-}
-
-.dark .fintech-card {
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-}
-
-.dark .fintech-card:hover {
-  border-color: #3f3f46;
-}
-
-/* Minimal subtle scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: #27272a;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--ground);
+  color: var(--ink);
 }
 
 .font-mono-num {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-feature-settings: "tnum" on, "lnum" on;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' on, 'lnum' on;
+}
+
+/* Mintora Viewport Frame */
+.mintora-app {
+  background-color: var(--ground);
+  min-height: 100dvh;
+  padding: 10px;
+}
+
+@media (min-width: 1024px) {
+  .mintora-app {
+    height: 100dvh;
+    padding: 12px;
+    overflow: hidden;
+  }
+}
+
+.mintora-frame {
+  background-color: var(--bg);
+  color: var(--ink);
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 20px);
+  position: relative;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (min-width: 1024px) {
+  .mintora-frame {
+    border-radius: 34px;
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* Mintora Card */
+.mintora-card {
+  background-color: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.18s ease, background-color 0.2s ease;
+}
+
+/* Compatibility alias so sub-views also inherit Mintora card styling */
+.fintech-card {
+  background-color: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.18s ease, background-color 0.2s ease;
+}
+
+/* Mintora Curved Notch — Top Center */
+.notch {
+  background-color: var(--ground);
+  position: relative;
+}
+
+.notch--top {
+  border-radius: 0 0 26px 26px;
+  padding: 0 12px 12px;
+}
+
+.notch--top::before,
+.notch--top::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+}
+
+.notch--top::before {
+  left: -26px;
+  background: radial-gradient(circle at 0 100%, transparent 25.5px, var(--ground) 26px);
+}
+
+.notch--top::after {
+  right: -26px;
+  background: radial-gradient(circle at 100% 100%, transparent 25.5px, var(--ground) 26px);
+}
+
+/* Mintora Curved Notches — Bottom Floating Dock */
+.notch--l {
+  border-radius: 0 26px 0 0;
+  padding: 10px 12px 0 0;
+}
+
+.notch--l::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: -26px;
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle at 100% 0, transparent 25.5px, var(--ground) 26px);
+  pointer-events: none;
+}
+
+.notch--c {
+  border-radius: 26px 26px 0 0;
+  padding: 10px 12px 0;
+}
+
+.notch--c::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -26px;
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle at 0 0, transparent 25.5px, var(--ground) 26px);
+  pointer-events: none;
+}
+
+.notch--c::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: -26px;
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle at 100% 0, transparent 25.5px, var(--ground) 26px);
+  pointer-events: none;
+}
+
+.notch--r {
+  border-radius: 26px 0 0 0;
+  padding: 10px 0 0 12px;
+}
+
+.notch--r::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -26px;
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle at 0 0, transparent 25.5px, var(--ground) 26px);
+  pointer-events: none;
+}
+
+/* Mintora Dark Card concentric radial arcs */
+.mycard-rings {
+  position: relative;
+  overflow: hidden;
+  background: var(--k-card);
+  box-shadow: 0 18px 34px -22px rgba(6, 20, 15, 0.75);
+}
+
+.mycard-rings::before {
+  content: '';
+  position: absolute;
+  right: -44px;
+  top: -54px;
+  width: 240px;
+  height: 240px;
+  border-radius: 9999px;
+  background: repeating-radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.055) 0 1px,
+    transparent 1px 22px
+  );
+  pointer-events: none;
+}
+
+/* Quick Action tile squircle hover */
+.qa-tile {
+  border-radius: 16px;
+  transition: border-radius 0.22s ease, transform 0.18s ease, filter 0.18s ease;
+}
+
+.qa-tile:hover {
+  border-radius: 22px;
+  transform: translateY(-2px);
+}
+
+/* Scrollbar styling */
+.mintora-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.mintora-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mintora-scroll::-webkit-scrollbar-thumb {
+  background: rgba(16, 35, 28, 0.16);
+  border-radius: 9999px;
+}
+
+.dark .mintora-scroll::-webkit-scrollbar-thumb {
+  background: rgba(234, 245, 239, 0.18);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease both;
+}
+
+.animate-fade-in-modal {
+  animation: fadeInModal 0.16s ease both;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(19, 122, 92, 0.2);
+  color: inherit;
 }

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Account } from '@/lib/types';
-import { QrCode, X, Volume2, Zap } from 'lucide-react';
+import { X, Volume2 } from 'lucide-react';
 
 interface UpiQrModalProps {
   account: Account;
@@ -78,75 +78,73 @@ export const UpiQrModal: React.FC<UpiQrModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="fintech-card max-w-sm w-full p-5 space-y-4 relative bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
-        {/* Close Button */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm animate-fade-in">
+      <div className="mintora-card max-w-sm w-full p-6 space-y-4 relative animate-fade-in-modal">
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200"
+          className="absolute top-4 right-4 p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--card-2)] transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
 
-        {/* Header */}
         <div className="text-center space-y-1">
-          <div className="text-xs font-semibold text-slate-900 dark:text-zinc-100">
+          <div className="text-[15px] font-semibold text-[var(--ink)]">
             {account.name}
           </div>
-          <div className="text-xs font-mono text-blue-600 dark:text-blue-400">
+          <div className="text-[12.5px] font-mono-num font-semibold text-[var(--accent-text)]">
             {account.vpa}
           </div>
-          <div className="text-[11px] text-slate-400 dark:text-zinc-500">
-            {account.bankName} • {account.accountNumber}
+          <div className="text-[11.5px] text-[var(--muted)]">
+            {account.bankName} · {account.accountNumber}
           </div>
         </div>
 
         {/* QR Code Container */}
         <div className="flex justify-center my-2">
-          <div className="p-4 rounded-xl bg-white text-black border border-slate-200 flex flex-col items-center space-y-2 shadow-sm">
-            <div className="w-40 h-40 bg-zinc-900 rounded-lg p-2.5 flex flex-col items-center justify-between">
+          <div className="p-4 rounded-[18px] bg-white text-[#10231c] border border-[var(--line)] flex flex-col items-center space-y-2 shadow-sm">
+            <div className="w-40 h-40 bg-[#12241e] rounded-[14px] p-3 flex flex-col items-center justify-between">
               <div className="w-full flex justify-between">
-                <div className="w-8 h-8 border-4 border-white bg-zinc-900" />
-                <div className="w-8 h-8 border-4 border-white bg-zinc-900" />
+                <div className="w-8 h-8 border-4 border-white bg-[#12241e] rounded-sm" />
+                <div className="w-8 h-8 border-4 border-white bg-[#12241e] rounded-sm" />
               </div>
-              <div className="w-8 h-8 rounded bg-blue-600 flex items-center justify-center text-white text-[10px] font-bold">
+              <div className="w-9 h-9 rounded-[10px] bg-[#137a5c] flex items-center justify-center text-white text-[10px] font-bold">
                 UPI
               </div>
               <div className="w-full flex justify-between">
-                <div className="w-8 h-8 border-4 border-white bg-zinc-900" />
-                <div className="text-[10px] font-mono text-white font-medium self-end">
+                <div className="w-8 h-8 border-4 border-white bg-[#12241e] rounded-sm" />
+                <div className="text-[10.5px] font-mono-num text-white font-semibold self-end">
                   ₹{Number(amount || 0).toLocaleString('en-IN')}
                 </div>
               </div>
             </div>
-            <span className="text-[10px] font-mono font-medium text-slate-600">
-              SCAN TO PAY VIA UPI
+            <span className="text-[10.5px] font-semibold text-[#52675d] tracking-wider uppercase">
+              Scan to pay via UPI
             </span>
           </div>
         </div>
 
-        {/* Soundbox Voice Feedback */}
         {soundboxAlert && (
-          <div className="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs flex items-center space-x-2">
-            <Volume2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="p-3 rounded-[12px] bg-[var(--good-soft)] text-[var(--good)] text-[12px] font-semibold flex items-center gap-2">
+            <Volume2 className="w-4 h-4 shrink-0" />
             <span>{soundboxAlert}</span>
           </div>
         )}
 
-        {/* Quick Presets */}
-        <div className="space-y-1">
-          <label className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">
+        <div className="space-y-1.5">
+          <label className="text-[12px] font-semibold text-[var(--ink-2)]">
             Select Amount
           </label>
           <div className="grid grid-cols-4 gap-1.5">
             {['200', '500', '1200', '2500'].map((preset) => (
               <button
                 key={preset}
+                type="button"
                 onClick={() => setAmount(preset)}
-                className={`py-1 rounded text-xs font-mono transition-colors ${
+                className={`py-1.5 rounded-[9px] text-[12px] font-semibold font-mono-num transition-colors ${
                   amount === preset
-                    ? 'bg-blue-600 text-white font-semibold'
-                    : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700'
+                    ? 'bg-[var(--accent)] text-white'
+                    : 'bg-[var(--card-2)] text-[var(--ink-2)] hover:bg-[var(--accent-soft)]'
                 }`}
               >
                 ₹{preset}
@@ -155,15 +153,14 @@ export const UpiQrModal: React.FC<UpiQrModalProps> = ({
           </div>
         </div>
 
-        {/* Payer Account */}
-        <div className="space-y-1">
-          <label className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">
+        <div className="space-y-1.5">
+          <label className="text-[12px] font-semibold text-[var(--ink-2)]">
             Simulate Payer
           </label>
           <select
             value={payerId}
             onChange={(e) => setPayerId(e.target.value)}
-            className="w-full bg-slate-50 dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-md px-2 py-1 text-xs text-slate-900 dark:text-zinc-100 font-mono"
+            className="w-full bg-[var(--card-2)] border border-[var(--line)] rounded-[10px] px-3 py-2 text-[12px] text-[var(--ink)] font-medium"
           >
             {allAccounts
               .filter((a) => a.id !== account.id)
@@ -175,11 +172,11 @@ export const UpiQrModal: React.FC<UpiQrModalProps> = ({
           </select>
         </div>
 
-        {/* Pay Button */}
         <button
+          type="button"
           onClick={handleQuickPay}
           disabled={isProcessing || !payerId || Number(amount) <= 0}
-          className="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-all disabled:opacity-40"
+          className="w-full h-[42px] rounded-[11px] bg-[var(--accent)] hover:bg-[var(--accent-hi)] text-white text-[13.5px] font-semibold shadow-sm transition-all disabled:opacity-40"
         >
           {isProcessing ? 'Processing...' : `Pay ₹${Number(amount || 0).toLocaleString('en-IN')}`}
         </button>

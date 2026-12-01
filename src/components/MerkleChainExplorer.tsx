@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { LedgerEntry, InvariantAudit } from '@/lib/types';
-import { ShieldCheck, ShieldAlert, RefreshCw, Lock, Unlock, AlertTriangle } from 'lucide-react';
+import { RefreshCw, AlertTriangle } from 'lucide-react';
 
 interface MerkleChainExplorerProps {
   entries: LedgerEntry[];
@@ -57,39 +57,41 @@ export const MerkleChainExplorer: React.FC<MerkleChainExplorerProps> = ({
   return (
     <div className="space-y-4">
       {/* Control Panel */}
-      <div className="fintech-card p-5 space-y-3">
+      <div className="mintora-card p-5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center gap-2">
               <span
-                className={`w-2 h-2 rounded-full ${
-                  isChainCompromised ? 'bg-rose-500' : 'bg-emerald-500'
+                className={`w-2.5 h-2.5 rounded-full ${
+                  isChainCompromised ? 'bg-[var(--bad)] animate-pulse' : 'bg-[var(--good)]'
                 }`}
               />
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+              <h3 className="text-[15px] font-semibold text-[var(--ink)]">
                 Cryptographic SHA-256 Merkle Chain Verification
               </h3>
             </div>
-            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
-              Each block contains the hash of its immediate predecessor. Historical tampering breaks downstream hashes.
+            <p className="text-[12.5px] text-[var(--muted)] mt-0.5">
+              Each block embeds the hash of its predecessor. Historical tampering breaks downstream hashes.
             </p>
           </div>
 
           <div>
             {isChainCompromised ? (
               <button
+                type="button"
                 onClick={handleHealChain}
                 disabled={isHealing}
-                className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-all flex items-center space-x-1.5"
+                className="px-4 h-[38px] rounded-[11px] bg-[var(--accent)] hover:bg-[var(--accent-hi)] text-white text-[12.5px] font-semibold shadow-sm transition-all flex items-center gap-1.5"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isHealing ? 'animate-spin' : ''}`} />
                 <span>Restore Chain</span>
               </button>
             ) : (
               <button
+                type="button"
                 onClick={handleSimulateTamper}
                 disabled={isTampering || entries.length === 0}
-                className="px-3 py-1.5 rounded-lg border border-rose-300 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/20 text-rose-700 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/40 text-xs font-medium transition-colors"
+                className="px-4 h-[38px] rounded-[11px] bg-[var(--bad-soft)] text-[var(--bad)] hover:brightness-95 text-[12.5px] font-semibold transition-all disabled:opacity-40"
               >
                 Simulate Tamper (+₹5,000)
               </button>
@@ -97,10 +99,9 @@ export const MerkleChainExplorer: React.FC<MerkleChainExplorerProps> = ({
           </div>
         </div>
 
-        {/* Status notice */}
         {isChainCompromised && (
-          <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40 text-rose-900 dark:text-rose-300 text-xs flex items-center space-x-2">
-            <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+          <div className="p-3.5 rounded-[12px] bg-[var(--bad-soft)] text-[var(--bad)] text-[12.5px] flex items-center gap-2.5">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
             <div>
               <strong>Cryptographic mismatch detected:</strong> The hash at entry{' '}
               <span className="font-mono underline">{tamperedId}</span> does not match recorded block inputs.
@@ -110,7 +111,7 @@ export const MerkleChainExplorer: React.FC<MerkleChainExplorerProps> = ({
       </div>
 
       {/* Grid of Blocks */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {chronologicalEntries.slice(-9).map((entry, idx) => {
           const isGenesis = entry.id === 'led_genesis_000';
           const isTamperedBlock = entry.id === tamperedId || entry.isTampered;
@@ -120,40 +121,50 @@ export const MerkleChainExplorer: React.FC<MerkleChainExplorerProps> = ({
           return (
             <div
               key={entry.id}
-              className={`fintech-card p-3.5 flex flex-col justify-between space-y-2.5 ${
+              className={`mintora-card p-4 flex flex-col justify-between space-y-3 ${
                 isTamperedBlock
-                  ? 'border-rose-500 bg-rose-50/20 dark:bg-rose-950/20'
+                  ? 'ring-2 ring-[var(--bad)]'
                   : isDownstreamBroken
-                  ? 'border-amber-400/50'
+                  ? 'ring-2 ring-[var(--warn)]'
                   : ''
               }`}
             >
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-mono font-medium text-slate-500 dark:text-zinc-500 text-[10px]">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-semibold text-[var(--muted)] font-mono-num">
                   {isGenesis ? 'GENESIS BLOCK' : `BLOCK #${idx + 1}`}
                 </span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300">
+                <span
+                  className={`px-2 py-0.5 rounded-full font-semibold ${
+                    entry.type === 'CREDIT'
+                      ? 'bg-[var(--good-soft)] text-[var(--good)]'
+                      : 'bg-[var(--bad-soft)] text-[var(--bad)]'
+                  }`}
+                >
                   {entry.type}
                 </span>
               </div>
 
               <div>
-                <div className="text-xs font-semibold text-slate-900 dark:text-zinc-100">
+                <div className="text-[13.5px] font-semibold text-[var(--ink)]">
                   {entry.accountName}
                 </div>
-                <div className="text-sm font-semibold font-mono-num text-slate-900 dark:text-zinc-100 mt-0.5">
+                <div className="text-[18px] font-bold font-mono-num text-[var(--ink)] mt-0.5">
                   ₹{entry.amount.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 dark:border-zinc-800/80 space-y-1 text-[10px] font-mono">
-                <div className="flex justify-between text-slate-400 dark:text-zinc-500">
+              <div className="pt-2.5 border-t border-[var(--line)] space-y-1 text-[11px] font-mono">
+                <div className="flex justify-between text-[var(--muted)]">
                   <span>PREV:</span>
-                  <span className="truncate max-w-[140px]">{entry.prevHash.substring(0, 14)}...</span>
+                  <span className="truncate max-w-[160px]">{entry.prevHash.substring(0, 14)}...</span>
                 </div>
-                <div className="flex justify-between text-slate-600 dark:text-zinc-400">
+                <div className="flex justify-between text-[var(--ink-2)]">
                   <span>HASH:</span>
-                  <span className={`truncate max-w-[140px] font-medium ${isTamperedBlock ? 'text-rose-600 font-bold' : ''}`}>
+                  <span
+                    className={`truncate max-w-[160px] font-semibold ${
+                      isTamperedBlock ? 'text-[var(--bad)]' : ''
+                    }`}
+                  >
                     {entry.hash.substring(0, 14)}...
                   </span>
                 </div>

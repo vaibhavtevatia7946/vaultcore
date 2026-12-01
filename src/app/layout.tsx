@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'VaultCore — Distributed Banking Ledger & Concurrency Engine',
+  title: 'VaultCore — Core Banking Ledger & Concurrency Engine',
   description:
     'ACID double-entry core banking ledger with row-level locks, deadlock prevention, SHA-256 Merkle chain, and NPCI RRN idempotency.',
 };
@@ -13,25 +13,30 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               try {
                 const stored = localStorage.getItem('vaultcore-theme');
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (stored === 'light' || (!stored && !prefersDark)) {
-                  document.documentElement.classList.remove('dark');
-                } else {
+                if (stored === 'dark') {
                   document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
                 }
               } catch (_) {}
             `,
           }}
         />
       </head>
-      <body className="min-h-screen bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 antialiased selection:bg-blue-600 selection:text-white">
+      <body className="antialiased">
         {children}
       </body>
     </html>

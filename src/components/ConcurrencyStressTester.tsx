@@ -13,7 +13,6 @@ interface ConcurrencyStressTesterProps {
 
 export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = ({
   onSimulationFinished,
-  audit,
   accounts = [],
 }) => {
   const [concurrencyCount, setConcurrencyCount] = useState<number>(40);
@@ -59,24 +58,25 @@ export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = (
   return (
     <div className="space-y-4">
       {/* Configuration Header */}
-      <div className="fintech-card p-5 space-y-4">
+      <div className="mintora-card p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+            <h3 className="text-[15px] font-semibold text-[var(--ink)]">
               High-Concurrency Stress Testing Lab
             </h3>
-            <p className="text-xs text-slate-500 dark:text-zinc-400">
+            <p className="text-[12.5px] text-[var(--muted)]">
               Benchmark parallel cross-transfers and verify zero race-condition balance drift
             </p>
           </div>
 
           <button
+            type="button"
             onClick={runStressTest}
             disabled={isRunning}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold shadow-sm text-white transition-all disabled:opacity-50 flex items-center space-x-1.5 ${
+            className={`px-4 h-[40px] rounded-[11px] text-[13px] font-semibold shadow-sm text-white transition-all disabled:opacity-50 flex items-center gap-2 ${
               bypassLocks
-                ? 'bg-rose-600 hover:bg-rose-700'
-                : 'bg-blue-600 hover:bg-blue-700'
+                ? 'bg-[#b5361f] hover:bg-[#992b17]'
+                : 'bg-[var(--accent)] hover:bg-[var(--accent-hi)]'
             }`}
           >
             {isRunning ? (
@@ -91,16 +91,16 @@ export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = (
         </div>
 
         {/* Controls */}
-        <div className="pt-3 border-t border-slate-200 dark:border-zinc-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-1">
-            <span className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">
+        <div className="pt-3.5 border-t border-[var(--line)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[12px]">
+          <div className="p-3 rounded-[14px] bg-[var(--card-2)] space-y-1.5">
+            <span className="text-[11.5px] font-semibold text-[var(--muted)]">
               Target Accounts
             </span>
-            <div className="grid grid-cols-2 gap-1.5 pt-0.5">
+            <div className="grid grid-cols-2 gap-1.5">
               <select
                 value={sourceAccountId}
                 onChange={(e) => setSourceAccountId(e.target.value)}
-                className="bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded px-1.5 py-1 text-[11px] font-mono text-slate-900 dark:text-zinc-100"
+                className="bg-[var(--card)] border border-[var(--line)] rounded-[8px] px-2 py-1.5 text-[11.5px] font-semibold text-[var(--ink)]"
               >
                 {accounts.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -111,7 +111,7 @@ export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = (
               <select
                 value={destinationAccountId}
                 onChange={(e) => setDestinationAccountId(e.target.value)}
-                className="bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded px-1.5 py-1 text-[11px] font-mono text-slate-900 dark:text-zinc-100"
+                className="bg-[var(--card)] border border-[var(--line)] rounded-[8px] px-2 py-1.5 text-[11.5px] font-semibold text-[var(--ink)]"
               >
                 {accounts.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -122,10 +122,10 @@ export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = (
             </div>
           </div>
 
-          <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-1">
-            <div className="flex justify-between text-[11px] text-slate-600 dark:text-zinc-400 font-medium">
+          <div className="p-3 rounded-[14px] bg-[var(--card-2)] space-y-2">
+            <div className="flex justify-between text-[11.5px] text-[var(--muted)] font-semibold">
               <span>Concurrent Workers</span>
-              <span className="font-mono font-semibold text-slate-900 dark:text-zinc-100">{concurrencyCount}</span>
+              <span className="font-mono-num text-[var(--ink)]">{concurrencyCount}</span>
             </div>
             <input
               type="range"
@@ -135,14 +135,14 @@ export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = (
               value={concurrencyCount}
               onChange={(e) => setConcurrencyCount(Number(e.target.value))}
               disabled={isRunning}
-              className="w-full accent-blue-600 h-1 bg-slate-200 dark:bg-zinc-800 rounded cursor-pointer"
+              className="w-full accent-[#137a5c] h-1.5 bg-[var(--line)] rounded cursor-pointer"
             />
           </div>
 
-          <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-1">
-            <div className="flex justify-between text-[11px] text-slate-600 dark:text-zinc-400 font-medium">
+          <div className="p-3 rounded-[14px] bg-[var(--card-2)] space-y-2">
+            <div className="flex justify-between text-[11.5px] text-[var(--muted)] font-semibold">
               <span>Amount / Worker</span>
-              <span className="font-mono font-semibold text-slate-900 dark:text-zinc-100">₹{amountPerTransfer}</span>
+              <span className="font-mono-num text-[var(--ink)]">₹{amountPerTransfer}</span>
             </div>
             <input
               type="range"
@@ -152,14 +152,14 @@ export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = (
               value={amountPerTransfer}
               onChange={(e) => setAmountPerTransfer(Number(e.target.value))}
               disabled={isRunning}
-              className="w-full accent-blue-600 h-1 bg-slate-200 dark:bg-zinc-800 rounded cursor-pointer"
+              className="w-full accent-[#137a5c] h-1.5 bg-[var(--line)] rounded cursor-pointer"
             />
           </div>
 
-          <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 flex items-center justify-between">
+          <div className="p-3 rounded-[14px] bg-[var(--card-2)] flex items-center justify-between gap-2">
             <div>
-              <div className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">Locking Engine</div>
-              <div className="text-[10px] text-slate-500">
+              <div className="text-[11.5px] font-semibold text-[var(--muted)]">Locking Engine</div>
+              <div className="text-[11px] text-[var(--ink-2)]">
                 {bypassLocks ? 'Unordered locks' : 'Resource ordered'}
               </div>
             </div>
@@ -167,10 +167,10 @@ export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = (
               type="button"
               onClick={() => setBypassLocks(!bypassLocks)}
               disabled={isRunning}
-              className={`px-2 py-1 rounded text-[11px] font-mono font-medium transition-colors ${
+              className={`px-3 py-1 rounded-[9px] text-[11.5px] font-semibold transition-colors ${
                 bypassLocks
-                  ? 'bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-900'
-                  : 'bg-slate-200 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200'
+                  ? 'bg-[var(--bad-soft)] text-[var(--bad)]'
+                  : 'bg-[var(--good-soft)] text-[var(--good)]'
               }`}
             >
               {bypassLocks ? 'Unsafe' : 'Safe'}
@@ -185,59 +185,65 @@ export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = (
       {/* Metrics Result Grid */}
       {result && (
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-          <div className="fintech-card p-3 space-y-0.5">
-            <span className="text-[10px] font-medium text-slate-400 dark:text-zinc-500 uppercase">Throughput</span>
-            <div className="text-xl font-bold font-mono-num text-slate-900 dark:text-zinc-100">
-              ~{result.tps} <span className="text-xs font-normal text-slate-400">TPS</span>
+          <div className="mintora-card p-4 space-y-1">
+            <span className="text-[11px] font-semibold text-[var(--muted)] uppercase">Throughput</span>
+            <div className="text-[22px] font-bold font-mono-num text-[var(--ink)]">
+              ~{result.tps} <span className="text-[12px] font-medium text-[var(--muted)]">TPS</span>
             </div>
-            <span className="text-[10px] text-slate-500 font-mono">{result.totalRequestsSent} in {result.totalExecutionTimeMs}ms</span>
+            <span className="text-[11.5px] text-[var(--muted)] font-mono-num">
+              {result.totalRequestsSent} in {result.totalExecutionTimeMs}ms
+            </span>
           </div>
 
-          <div className="fintech-card p-3 space-y-0.5">
-            <span className="text-[10px] font-medium text-slate-400 dark:text-zinc-500 uppercase">Avg Latency</span>
-            <div className="text-xl font-bold font-mono-num text-slate-900 dark:text-zinc-100">
-              {result.avgLatencyMs} <span className="text-xs font-normal text-slate-400">ms</span>
+          <div className="mintora-card p-4 space-y-1">
+            <span className="text-[11px] font-semibold text-[var(--muted)] uppercase">Avg Latency</span>
+            <div className="text-[22px] font-bold font-mono-num text-[var(--ink)]">
+              {result.avgLatencyMs} <span className="text-[12px] font-medium text-[var(--muted)]">ms</span>
             </div>
-            <span className="text-[10px] text-slate-500 font-mono">Mean per request</span>
+            <span className="text-[11.5px] text-[var(--muted)]">Mean per request</span>
           </div>
 
-          <div className="fintech-card p-3 space-y-0.5">
-            <span className="text-[10px] font-medium text-slate-400 dark:text-zinc-500 uppercase">P95 Latency</span>
-            <div className="text-xl font-bold font-mono-num text-slate-900 dark:text-zinc-100">
-              {result.p95LatencyMs} <span className="text-xs font-normal text-slate-400">ms</span>
+          <div className="mintora-card p-4 space-y-1">
+            <span className="text-[11px] font-semibold text-[var(--muted)] uppercase">P95 Latency</span>
+            <div className="text-[22px] font-bold font-mono-num text-[var(--ink)]">
+              {result.p95LatencyMs} <span className="text-[12px] font-medium text-[var(--muted)]">ms</span>
             </div>
-            <span className="text-[10px] text-slate-500 font-mono">95th percentile</span>
+            <span className="text-[11.5px] text-[var(--muted)]">95th percentile</span>
           </div>
 
-          <div className="fintech-card p-3 space-y-0.5">
-            <span className="text-[10px] font-medium text-slate-400 dark:text-zinc-500 uppercase">Deadlocks Avoided</span>
-            <div className="text-xl font-bold font-mono-num text-emerald-600 dark:text-emerald-400">
+          <div className="mintora-card p-4 space-y-1">
+            <span className="text-[11px] font-semibold text-[var(--muted)] uppercase">Deadlocks Avoided</span>
+            <div className="text-[22px] font-bold font-mono-num text-[var(--good)]">
               {result.deadlocksAvoided}
             </div>
-            <span className="text-[10px] text-slate-500 font-mono">Resource ordering</span>
+            <span className="text-[11.5px] text-[var(--muted)]">Resource ordering</span>
           </div>
 
-          <div className="fintech-card p-3 space-y-0.5">
-            <span className="text-[10px] font-medium text-slate-400 dark:text-zinc-500 uppercase">Success Rate</span>
-            <div className="text-xl font-bold font-mono-num text-slate-900 dark:text-zinc-100">
+          <div className="mintora-card p-4 space-y-1">
+            <span className="text-[11px] font-semibold text-[var(--muted)] uppercase">Success Rate</span>
+            <div className="text-[22px] font-bold font-mono-num text-[var(--ink)]">
               {Math.round((result.successfulTransfers / result.totalRequestsSent) * 100)}%
             </div>
-            <span className="text-[10px] text-slate-500 font-mono">{result.successfulTransfers} settled</span>
+            <span className="text-[11.5px] text-[var(--muted)] font-mono-num">
+              {result.successfulTransfers} settled
+            </span>
           </div>
         </div>
       )}
 
       {/* Terminal Log */}
       {result && result.logs && (
-        <div className="fintech-card overflow-hidden">
-          <div className="px-3.5 py-2 border-b border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 flex items-center justify-between text-xs">
-            <div className="flex items-center space-x-1.5 font-mono text-slate-600 dark:text-zinc-400">
-              <Terminal className="w-3.5 h-3.5" />
+        <div className="mintora-card overflow-hidden">
+          <div className="px-4 py-2.5 border-b border-[var(--line)] bg-[var(--card-2)] flex items-center justify-between text-[12px]">
+            <div className="flex items-center gap-2 font-semibold text-[var(--ink)]">
+              <Terminal className="w-4 h-4 text-[var(--accent-text)]" />
               <span>Execution Telemetry Logs</span>
             </div>
-            <span className="font-mono text-[10px] text-slate-400">{result.logs.length} entries</span>
+            <span className="font-mono-num text-[11.5px] text-[var(--muted)]">
+              {result.logs.length} entries
+            </span>
           </div>
-          <div className="p-3 bg-white dark:bg-black font-mono text-xs max-h-48 overflow-y-auto space-y-1">
+          <div className="p-4 bg-[var(--dark-card)] text-[var(--dark-ink)] font-mono text-[12px] max-h-52 overflow-y-auto space-y-1 mintora-scroll">
             {result.logs.map((log, index) => {
               const isError = log.includes('REJECTED') || log.includes('ERROR');
               const isAudit = log.includes('AUDIT');
@@ -247,13 +253,15 @@ export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = (
                   key={index}
                   className={`leading-relaxed ${
                     isError
-                      ? 'text-rose-600 dark:text-rose-400'
+                      ? 'text-[#fca5a5]'
                       : isAudit
-                      ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
-                      : 'text-slate-600 dark:text-zinc-400'
+                      ? 'text-[#6ee7b7] font-semibold'
+                      : 'text-[var(--dark-muted)]'
                   }`}
                 >
-                  <span className="text-slate-400 dark:text-zinc-600 mr-2">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="opacity-50 mr-2.5">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                   {log}
                 </div>
               );
