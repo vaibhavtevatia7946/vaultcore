@@ -120,7 +120,7 @@ export default function Home() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main className="mintora-shell flex-1 max-w-[1880px] w-[calc(100%-24px)] mx-auto my-3 px-4 sm:px-6 xl:px-8 py-7 pb-28 md:pb-28 space-y-6">
+      <main className="mintora-shell flex-1 max-w-[1880px] w-[calc(100%-24px)] mx-auto mt-0 mb-3 px-4 sm:px-6 xl:px-8 py-7 pb-28 md:pb-28 space-y-6">
         <section className="dashboard-enter flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 px-1 pb-1">
           <div>
             <div className="dashboard-kicker flex items-center gap-2 mb-2">

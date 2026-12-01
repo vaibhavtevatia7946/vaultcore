@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-[#dce8df] dark:border-zinc-800 bg-[#e0efe6]/95 dark:bg-[#101914]/95 backdrop-blur-xl">
+      <header className="mintora-header sticky top-0 z-50 mx-auto mt-3 w-[calc(100%-24px)] max-w-[1880px] rounded-t-[30px] bg-[#e0efe6]/95 dark:bg-[#101914]/95 backdrop-blur-xl">
         <div className="max-w-[1880px] mx-auto px-4 sm:px-6 xl:px-8 min-h-[76px] py-2 flex flex-wrap items-center justify-between gap-y-2">
           {/* Brand - Crisp & Authentic */}
           <div className="flex items-center space-x-3">

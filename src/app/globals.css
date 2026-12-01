@@ -34,18 +34,23 @@ body {
 }
 
 .mintora-shell {
-  border-radius: 30px;
+  border-radius: 0 0 30px 30px;
   background: #e0efe6;
   color: #11261e;
 }
 .dark .mintora-shell { background: #14261e; color: #eff7f0; }
 .mintora-dashboard-grid {
   display: grid;
-  grid-template-columns: minmax(260px, .95fr) minmax(420px, 1.85fr) minmax(285px, .96fr);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.85fr) minmax(0, .96fr);
   gap: 16px;
   align-items: start;
 }
 .mintora-left-column, .mintora-center-column, .mintora-right-column { display: grid; gap: 16px; min-width: 0; }
+.mintora-center-column > *, .mintora-right-column > * { min-width: 0; }
+.mintora-right-column .ledger-breakdown-content { gap: 10px; }
+.mintora-right-column .ledger-donut { width: 100px; height: 100px; }
+.mintora-right-column .ledger-donut > div { width: 62px; height: 62px; }
+.mintora-right-column .ledger-breakdown-content > div:last-child { font-size: 12px; }
 .balance-card { padding: 24px; min-height: 165px; }
 .balance-icon { width: 50px; height: 50px; border-radius: 17px; background: #e3f0eb; color: #087f61; display: grid; place-items: center; }
 .dark .balance-icon { background: #243c31; color: #9ed9be; }
@@ -333,11 +338,12 @@ select:focus-visible {
 }
 
 @media (max-width: 1180px) {
-  .mintora-dashboard-grid { grid-template-columns: minmax(240px, .9fr) minmax(390px, 1.5fr); }
+  .mintora-dashboard-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr); }
   .mintora-right-column { grid-column: 1 / -1; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
 }
 @media (max-width: 760px) {
-  .mintora-shell { width: calc(100% - 12px); margin-top: 6px; padding-left: 12px; padding-right: 12px; border-radius: 22px; }
+  .mintora-header { width: calc(100% - 12px); margin-top: 6px; border-radius: 22px 22px 0 0; }
+  .mintora-shell { width: calc(100% - 12px); margin-top: 0; padding-left: 12px; padding-right: 12px; border-radius: 0 0 22px 22px; }
   .mintora-dashboard-grid { grid-template-columns: minmax(0,1fr); }
   .mintora-right-column { grid-column: auto; grid-template-columns: minmax(0,1fr); }
   .balance-card { min-height: 145px; padding: 20px; }
