@@ -76,7 +76,7 @@ export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = (
             className={`px-4 py-2 rounded-lg text-xs font-semibold shadow-sm text-white transition-all disabled:opacity-50 flex items-center space-x-1.5 ${
               bypassLocks
                 ? 'bg-rose-600 hover:bg-rose-700'
-                : 'bg-blue-600 hover:bg-blue-700'
+                : 'bg-[#31765d] hover:bg-[#28644e] dark:bg-[#65ad86] dark:hover:bg-[#78bd98]'
             }`}
           >
             {isRunning ? (
@@ -135,7 +135,7 @@ export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = (
               value={concurrencyCount}
               onChange={(e) => setConcurrencyCount(Number(e.target.value))}
               disabled={isRunning}
-              className="w-full accent-blue-600 h-1 bg-slate-200 dark:bg-zinc-800 rounded cursor-pointer"
+              className="w-full accent-emerald-700 h-1 bg-slate-200 dark:bg-zinc-800 rounded cursor-pointer"
             />
           </div>
 
@@ -152,7 +152,7 @@ export const ConcurrencyStressTester: React.FC<ConcurrencyStressTesterProps> = (
               value={amountPerTransfer}
               onChange={(e) => setAmountPerTransfer(Number(e.target.value))}
               disabled={isRunning}
-              className="w-full accent-blue-600 h-1 bg-slate-200 dark:bg-zinc-800 rounded cursor-pointer"
+              className="w-full accent-emerald-700 h-1 bg-slate-200 dark:bg-zinc-800 rounded cursor-pointer"
             />
           </div>
 

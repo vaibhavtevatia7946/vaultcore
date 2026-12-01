@@ -220,7 +220,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
             <select
               value={sourceId}
               onChange={(e) => setSourceId(e.target.value)}
-              className="w-full bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-600 font-mono"
+              className="w-full bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-600 font-mono"
             >
               {accounts.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -237,7 +237,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
             <select
               value={destId}
               onChange={(e) => setDestId(e.target.value)}
-              className="w-full bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-600 font-mono"
+              className="w-full bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-600 font-mono"
             >
               {accounts.map((a) => (
                 <option key={a.id} value={a.id} disabled={a.id === sourceId}>
@@ -270,7 +270,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
               min="1"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-full bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-lg pl-7 pr-3 py-2 text-sm font-mono-num font-semibold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-600"
+              className="w-full bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-lg pl-7 pr-3 py-2 text-sm font-mono-num font-semibold text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-600"
               placeholder="0.00"
             />
           </div>
@@ -282,7 +282,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
                 key={preset}
                 type="button"
                 onClick={() => setAmount(preset)}
-                className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 transition-colors"
+                className="px-2 py-0.5 rounded-lg text-[11px] font-mono bg-[#edf5ef] hover:bg-[#e1eee4] dark:bg-[#24372b] dark:hover:bg-[#2c4234] text-[#39634a] dark:text-[#c1dfca] transition-colors"
               >
                 ₹{preset}
               </button>
@@ -299,7 +299,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
             type="text"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-600"
+            className="w-full bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-emerald-600"
             placeholder="Reference description"
           />
         </div>
@@ -314,7 +314,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
             <button
               type="button"
               onClick={generateNewKey}
-              className="text-[11px] text-blue-600 dark:text-blue-400 hover:underline flex items-center space-x-0.5"
+              className="text-[11px] text-emerald-700 dark:text-emerald-400 hover:underline flex items-center space-x-0.5"
             >
               <RotateCcw className="w-2.5 h-2.5" />
               <span>Regenerate</span>
@@ -332,7 +332,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
         <button
           type="submit"
           disabled={isSubmitting || Boolean(isInsufficient) || !amount || Number(amount) <= 0}
-          className="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+          className="w-full py-2.5 rounded-xl bg-[#31765d] hover:bg-[#28644e] dark:bg-[#65ad86] dark:hover:bg-[#78bd98] text-white text-xs font-semibold shadow-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <span>Processing Transaction...</span>
@@ -349,7 +349,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
       {/* Result Callout */}
       {lastResult && (
         <div
-          className={`p-3 rounded-lg border text-xs flex items-start space-x-2 ${
+          className={`animate-result-in p-3 rounded-xl border text-xs flex items-start space-x-2 ${
             lastResult.success
               ? 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900/40 text-emerald-900 dark:text-emerald-300'
               : 'bg-rose-50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900/40 text-rose-900 dark:text-rose-300'

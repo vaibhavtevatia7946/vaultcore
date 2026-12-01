@@ -45,7 +45,7 @@ export const WalletCards: React.FC<WalletCardsProps> = ({
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div className="dashboard-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {accounts.map((acc) => {
           const isSelected = selectedSourceId === acc.id;
           const hasHeldFunds = (acc.heldBalance || 0) > 0;

@@ -79,7 +79,7 @@ export const UpiQrModal: React.FC<UpiQrModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="fintech-card max-w-sm w-full p-5 space-y-4 relative bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
+      <div className="fintech-card animate-modal-in max-w-sm w-full p-5 space-y-4 relative bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -93,7 +93,7 @@ export const UpiQrModal: React.FC<UpiQrModalProps> = ({
           <div className="text-xs font-semibold text-slate-900 dark:text-zinc-100">
             {account.name}
           </div>
-          <div className="text-xs font-mono text-blue-600 dark:text-blue-400">
+          <div className="text-xs font-mono text-emerald-700 dark:text-emerald-400">
             {account.vpa}
           </div>
           <div className="text-[11px] text-slate-400 dark:text-zinc-500">
@@ -109,7 +109,7 @@ export const UpiQrModal: React.FC<UpiQrModalProps> = ({
                 <div className="w-8 h-8 border-4 border-white bg-zinc-900" />
                 <div className="w-8 h-8 border-4 border-white bg-zinc-900" />
               </div>
-              <div className="w-8 h-8 rounded bg-blue-600 flex items-center justify-center text-white text-[10px] font-bold">
+              <div className="w-8 h-8 rounded bg-[#31765d] dark:bg-[#65ad86] flex items-center justify-center text-white dark:text-[#102017] text-[10px] font-bold">
                 UPI
               </div>
               <div className="w-full flex justify-between">
@@ -145,7 +145,7 @@ export const UpiQrModal: React.FC<UpiQrModalProps> = ({
                 onClick={() => setAmount(preset)}
                 className={`py-1 rounded text-xs font-mono transition-colors ${
                   amount === preset
-                    ? 'bg-blue-600 text-white font-semibold'
+                    ? 'bg-[#31765d] dark:bg-[#65ad86] text-white dark:text-[#102017] font-semibold'
                     : 'bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 dark:hover:bg-zinc-700'
                 }`}
               >
@@ -179,7 +179,7 @@ export const UpiQrModal: React.FC<UpiQrModalProps> = ({
         <button
           onClick={handleQuickPay}
           disabled={isProcessing || !payerId || Number(amount) <= 0}
-          className="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-all disabled:opacity-40"
+          className="w-full py-2.5 rounded-xl bg-[#31765d] hover:bg-[#28644e] dark:bg-[#65ad86] dark:hover:bg-[#78bd98] text-white text-xs font-semibold shadow-sm transition-all disabled:opacity-40"
         >
           {isProcessing ? 'Processing...' : `Pay ₹${Number(amount || 0).toLocaleString('en-IN')}`}
         </button>

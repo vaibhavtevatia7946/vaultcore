@@ -9,6 +9,7 @@ import { LiveLedgerStream } from '../components/LiveLedgerStream';
 import { ConcurrencyStressTester } from '../components/ConcurrencyStressTester';
 import { ArchitectureViewer } from '../components/ArchitectureViewer';
 import { MerkleChainExplorer } from '../components/MerkleChainExplorer';
+import { LedgerOverviewChart } from '../components/LedgerOverviewChart';
 import { ArrowUpRight, CalendarDays, Plus } from 'lucide-react';
 
 export default function Home() {
@@ -98,7 +99,7 @@ export default function Home() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-[var(--bg-app)] flex flex-col items-center justify-center space-y-2">
-        <div className="w-6 h-6 border-2 border-slate-300 dark:border-zinc-700 border-t-blue-600 rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-slate-300 dark:border-zinc-700 border-t-emerald-600 rounded-full animate-spin" />
         <span className="text-xs font-mono text-slate-500 dark:text-zinc-400">Loading ledger state...</span>
       </div>
     );
@@ -118,7 +119,7 @@ export default function Home() {
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 pb-28 md:pb-7 space-y-6">
-        <section className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 px-1">
+        <section className="dashboard-enter flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 px-1">
           <div>
             <div className="dashboard-kicker flex items-center gap-2 mb-2">
               <CalendarDays className="w-3.5 h-3.5" />
@@ -151,7 +152,7 @@ export default function Home() {
         </section>
 
         {/* Summary cards use live ledger values. */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="dashboard-stagger grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <div className="fintech-card p-4 sm:p-5 space-y-1.5">
             <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
               Total Liquidity
@@ -207,7 +208,9 @@ export default function Home() {
 
         {/* Tab 1: Accounts Dashboard */}
         {activeTab === 'dashboard' && (
-          <div className="space-y-6">
+          <div key={activeTab} className="dashboard-panel-enter space-y-6">
+            <LedgerOverviewChart transactions={transactions} />
+
             <WalletCards
               accounts={accounts}
               onSelectTransfer={handleSelectTransfer}
@@ -242,24 +245,32 @@ export default function Home() {
 
         {/* Tab 2: Concurrency Stress Tester */}
         {activeTab === 'stress-test' && (
-          <ConcurrencyStressTester
-            onSimulationFinished={fetchData}
-            audit={audit}
-            accounts={accounts}
-          />
+          <div key={activeTab} className="dashboard-panel-enter">
+            <ConcurrencyStressTester
+              onSimulationFinished={fetchData}
+              audit={audit}
+              accounts={accounts}
+            />
+          </div>
         )}
 
         {/* Tab 3: Merkle Blockchain Explorer */}
         {activeTab === 'blockchain' && (
-          <MerkleChainExplorer
-            entries={ledgerEntries}
-            audit={audit}
-            onRefresh={fetchData}
-          />
+          <div key={activeTab} className="dashboard-panel-enter">
+            <MerkleChainExplorer
+              entries={ledgerEntries}
+              audit={audit}
+              onRefresh={fetchData}
+            />
+          </div>
         )}
 
         {/* Tab 4: Architecture & Spec */}
-        {activeTab === 'architecture' && <ArchitectureViewer />}
+        {activeTab === 'architecture' && (
+          <div key={activeTab} className="dashboard-panel-enter">
+            <ArchitectureViewer />
+          </div>
+        )}
       </main>
 
       {/* Minimal Footer */}

@@ -27,7 +27,7 @@ export const ArchitectureViewer: React.FC = () => {
       {/* Intro Heading */}
       <div className="space-y-1">
         <div className="flex items-center space-x-2">
-          <Layers className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+          <Layers className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
           <h3 className="text-base font-semibold text-slate-900 dark:text-zinc-100 tracking-tight">
             Banking Architecture & Technical Specification
           </h3>
@@ -42,14 +42,14 @@ export const ArchitectureViewer: React.FC = () => {
         {/* Pillar 1 */}
         <div className="fintech-card p-4 space-y-2">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-md bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
               <Database className="w-4 h-4" />
             </div>
             <div>
               <h4 className="text-xs font-semibold text-slate-900 dark:text-zinc-100">
                 Core Banking Double-Entry
               </h4>
-              <span className="text-[10px] font-mono text-blue-600 dark:text-blue-400">
+              <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">
                 Invariable Balance Theorem
               </span>
             </div>
