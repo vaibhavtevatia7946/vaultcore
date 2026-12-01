@@ -10,7 +10,7 @@ import { ConcurrencyStressTester } from '../components/ConcurrencyStressTester';
 import { ArchitectureViewer } from '../components/ArchitectureViewer';
 import { MerkleChainExplorer } from '../components/MerkleChainExplorer';
 import { LedgerOverviewChart } from '../components/LedgerOverviewChart';
-import { ArrowDownToLine, CalendarDays, CreditCard, Landmark, Plus, QrCode, ReceiptText, Send, ShieldCheck, Sparkles, Terminal } from 'lucide-react';
+import { ArrowDownToLine, CreditCard, Landmark, Plus, QrCode, ReceiptText, Send, ShieldCheck, Sparkles, Terminal } from 'lucide-react';
 
 export default function Home() {
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
@@ -123,10 +123,6 @@ export default function Home() {
       <main className="mintora-shell mintora-scroll-region flex-1 min-h-0 overflow-y-auto overscroll-contain max-w-[1640px] w-full mx-auto px-[22px] py-[10px] pb-[22px] space-y-4">
         <section className="dashboard-enter mt-[6px] flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 px-1 pb-1">
           <div>
-            <div className="dashboard-kicker flex items-center gap-2 mb-2">
-              <CalendarDays className="w-3.5 h-3.5" />
-              <span>VaultCore · Personal ledger</span>
-            </div>
             <h1 className="text-[clamp(28px,2.6vw,38px)] leading-[1.04] font-semibold tracking-[-0.025em] text-slate-900 dark:text-zinc-100">
               Good morning, Vault operator
             </h1>

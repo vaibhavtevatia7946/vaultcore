@@ -41,7 +41,7 @@ body {
   color: #10231c;
 }
 .dark .mintora-shell { background: #14261e; color: #eff7f0; }
-.mintora-top-notch { position: relative; z-index: 2; align-self: flex-start; width: fit-content; margin: 0 auto; padding: 0 12px 12px; border-radius: 0 0 26px 26px; background: #0e1f1a; }
+.mintora-top-notch { position: relative; z-index: 2; align-self: flex-start; width: min(740px, calc(100vw - 48px)); margin: 0 auto; padding: 0 12px 12px; border-radius: 0 0 26px 26px; background: #0e1f1a; }
 .mintora-top-notch::before, .mintora-top-notch::after { content: ""; position: absolute; top: 0; width: 26px; height: 26px; pointer-events: none; }
 .mintora-top-notch::before { right: 100%; background: radial-gradient(circle at 0 100%, transparent 25.5px, #0e1f1a 26px); }
 .mintora-top-notch::after { left: 100%; background: radial-gradient(circle at 100% 100%, transparent 25.5px, #0e1f1a 26px); }

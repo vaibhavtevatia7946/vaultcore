@@ -60,10 +60,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Segmented Navigation Tabs (Stripe / Linear style) */}
           <div className="mintora-top-notch">
-          <nav className="hidden md:flex items-center p-[5px] bg-[#17624d] dark:bg-zinc-900 rounded-full border border-[#17624d] dark:border-zinc-800 text-sm font-medium overflow-x-auto">
+          <nav className="hidden md:flex w-full items-center justify-between p-[5px] bg-[#17624d] dark:bg-zinc-900 rounded-full border border-[#17624d] dark:border-zinc-800 text-sm font-medium overflow-x-auto">
             <button
               onClick={() => setActiveTab('dashboard')}
-              className={`flex h-10 items-center space-x-2 px-4 rounded-full transition-all ${
+              className={`flex flex-1 h-10 items-center justify-center space-x-2 px-3 rounded-full transition-all ${
                 activeTab === 'dashboard'
                   ? 'bg-[#edf7f1] dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
                   : 'text-white/90 dark:text-zinc-400 hover:text-white dark:hover:text-zinc-200'
@@ -75,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={() => setActiveTab('stress-test')}
-              className={`flex h-10 items-center space-x-2 px-4 rounded-full transition-all ${
+              className={`flex flex-1 h-10 items-center justify-center space-x-2 px-3 rounded-full transition-all ${
                 activeTab === 'stress-test'
                   ? 'bg-[#edf7f1] dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
                   : 'text-white/90 dark:text-zinc-400 hover:text-white dark:hover:text-zinc-200'
@@ -87,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={() => setActiveTab('blockchain')}
-              className={`flex h-10 items-center space-x-2 px-4 rounded-full transition-all ${
+              className={`flex flex-1 h-10 items-center justify-center space-x-2 px-3 rounded-full transition-all ${
                 activeTab === 'blockchain'
                   ? 'bg-[#edf7f1] dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
                   : 'text-white/90 dark:text-zinc-400 hover:text-white dark:hover:text-zinc-200'
@@ -99,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={() => setActiveTab('architecture')}
-              className={`flex h-10 items-center space-x-2 px-4 rounded-full transition-all ${
+              className={`flex flex-1 h-10 items-center justify-center space-x-2 px-3 rounded-full transition-all ${
                 activeTab === 'architecture'
                   ? 'bg-[#edf7f1] dark:bg-zinc-800 text-[#1f4937] dark:text-zinc-100 shadow-sm'
                   : 'text-white/90 dark:text-zinc-400 hover:text-white dark:hover:text-zinc-200'
