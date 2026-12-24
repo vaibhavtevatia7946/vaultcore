@@ -12,7 +12,7 @@
 
 ---
 
-## 🌐 Live Deployment
+## 🌐 Live Deployments
 * 🚀 **Production URL:** [https://vaultcore-mu.vercel.app](https://vaultcore-mu.vercel.app)
 * 🐙 **GitHub Repository:** [https://github.com/vaibhavtevatia7946/vaultcore](https://github.com/vaibhavtevatia7946/vaultcore)
 
