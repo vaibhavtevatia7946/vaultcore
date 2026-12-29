@@ -18,7 +18,7 @@
 
 ---
 
-## 🏛️ System Architecture
+## 🏛️ System Architectures
 
 ```
                                   [ Client / UPI QR App / Webhook ]
